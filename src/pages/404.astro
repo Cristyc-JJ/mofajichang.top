@@ -1,0 +1,26 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="页面未找到 (404)｜魔法机场 mofajichang.top"
+  description="您访问的页面不存在，请返回魔法机场首页或浏览 12 家机场推荐 TOP 榜单。"
+  canonicalPath="/404/"
+  noindex={true}
+>
+  <section class="section-block">
+    <div class="container">
+      <div class="magic-glass" style="padding:48px 28px;text-align:center;max-width:640px;margin-inline:auto;">
+        <span class="badge badge-purple" style="margin-bottom:14px;">404 · 页面地址不存在</span>
+        <h1 class="section-title" style="font-size:clamp(2rem,4vw,3rem);margin-bottom:12px;">页面未找到</h1>
+        <p class="section-desc" style="margin-inline:auto;margin-bottom:24px;">
+          当前访问的路径未匹配到内容，您可以通过下方入口返回魔法机场首页或查看 12 家机场品牌档案。
+        </p>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
+          <a href="/" class="btn-magic btn-magic-primary">返回首页</a>
+          <a href="/ranking/" class="btn-magic btn-magic-outline">查看 TOP 榜单</a>
+          <a href="/brands/edge-node/" class="btn-magic btn-magic-gold">查看边缘节点详情</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

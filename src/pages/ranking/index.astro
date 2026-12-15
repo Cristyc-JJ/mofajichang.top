@@ -1,0 +1,190 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Top01Podium from '@/components/ranking/Top01Podium.astro';
+import RankRowCard from '@/components/ranking/RankRowCard.astro';
+import { BRANDS } from '@/data/brands';
+import { CONFLICT_RECORDS, EVALUATION_DIMENSIONS, RANKING_DISCLOSURE } from '@/data/ranking';
+import { buildBrandItemListSchema, buildBreadcrumbSchema } from '@/data/seo';
+---
+<BaseLayout
+  title="魔法上网机场推荐 TOP 榜（2026 年 12 家机场完整排行）｜魔法机场"
+  description="魔法机场独立 TOP 榜单页面：边缘节点 EdgeNova 为全站唯一重点主推（TOP 01），其余 11 家机场品牌按收录顺序展示，附 8 项资料透明度评价维度与差异核对记录。"
+  canonicalPath="/ranking/"
+  schemas={[
+    buildBreadcrumbSchema([
+      { name: '首页', url: '/' },
+      { name: 'TOP 榜单', url: '/ranking/' },
+    ]),
+    buildBrandItemListSchema(),
+  ]}
+>
+  <section class="section-block">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span>/</span>
+        <span>TOP 榜单</span>
+      </nav>
+
+      <div class="ranking-hero magic-glass">
+        <span class="section-eyebrow">TOP 01 – 12 · 魔法上网机场推荐榜</span>
+        <h1 class="section-title" style="font-size:clamp(1.75rem,3vw,2.5rem);">魔法上网机场推荐 TOP 榜</h1>
+        <p class="section-desc">
+          本页汇集 12 家收录机场品牌的完整档案摘要、套餐价格、流量倍率与官方注册入口。TOP 01「边缘节点 EdgeNova」为本站唯一重点商业主推位，其余 11 家按既定收录顺序展示。
+        </p>
+
+        <!-- 快速排名跳转 -->
+        <div class="rank-jump-bar" aria-label="排名快速跳转">
+          {BRANDS.map((b) => (
+            <a href={`#rank-${b.rank}`} class:list={['jump-chip', { 'jump-chip--gold': b.isPrimaryFeatured }]}>
+              {String(b.rank).padStart(2, '0')} · {b.name}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="disclosure-banner" style="margin:22px 0;">
+        <strong>榜单声明：</strong>{RANKING_DISCLOSURE.headline}。{RANKING_DISCLOSURE.detail}
+      </div>
+
+      <div style="margin-bottom:28px;">
+        <Top01Podium />
+      </div>
+
+      <div class="ranking-stack">
+        {BRANDS.map((b) => (
+          <div id={`rank-${b.rank}`} class="rank-anchor">
+            <RankRowCard brand={b} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 榜单评价维度 -->
+  <section class="section-block">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">EVALUATION SYSTEM</span>
+          <h2 class="section-title">8 项资料透明度评价维度</h2>
+          <p class="section-desc">仅评估公开资料完整度与政策透明度，不把资料完整度冒充网络速度或延迟评分。</p>
+        </div>
+      </div>
+
+      <div class="dim-grid">
+        {EVALUATION_DIMENSIONS.map((d, i) => (
+          <div class="dim-card magic-glass">
+            <span>维度 {String(i + 1).padStart(2, '0')}</span>
+            <h3>{d.title}</h3>
+            <p>{d.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 资料冲突与核验记录 -->
+  <section class="section-block">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">CONFLICT LOG</span>
+          <h2 class="section-title">参考资料冲突与核对记录</h2>
+          <p class="section-desc">当第三方参考站与用户最新提供的注册入口存在差异时，本站保留差异记录并优先采用最新指定入口。</p>
+        </div>
+      </div>
+
+      <div class="magic-table-wrap">
+        <table class="magic-table">
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>差异字段</th>
+              <th>本站采用（最新指定）</th>
+              <th>参考资料记录</th>
+              <th>处理结论</th>
+            </tr>
+          </thead>
+          <tbody>
+            {CONFLICT_RECORDS.map((c) => (
+              <tr>
+                <td><strong>{c.brand}</strong></td>
+                <td>{c.field}</td>
+                <td><code>{c.userProvided}</code></td>
+                <td>{c.referenceFound}</td>
+                <td>{c.resolution}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ranking-hero {
+    padding: clamp(22px, 3.5vw, 34px);
+  }
+  .rank-jump-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .jump-chip {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--lavender-mist);
+    background: rgba(14, 7, 34, 0.78);
+    border: 1px solid rgba(168, 85, 247, 0.3);
+  }
+  .jump-chip--gold {
+    color: #fef3c7;
+    background: rgba(245, 158, 11, 0.22);
+    border-color: rgba(252, 211, 77, 0.55);
+  }
+  .ranking-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .rank-anchor {
+    scroll-margin-top: 86px;
+  }
+  .dim-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .dim-card {
+    padding: 18px;
+  }
+  .dim-card span {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--stardust-blue);
+  }
+  .dim-card h3 {
+    margin: 6px 0 8px;
+    font-size: 1rem;
+  }
+  .dim-card p {
+    margin: 0;
+    font-size: 0.87rem;
+    color: var(--text-secondary);
+  }
+  @media (max-width: 960px) {
+    .dim-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .dim-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

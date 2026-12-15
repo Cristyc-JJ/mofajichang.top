@@ -1,0 +1,184 @@
+/* 现代数字蓝紫多层空间背景、3D 核心装置动效与玻璃面板系统 V2.0 */
+
+.nebula-cosmos {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 72% 50% at 80% 10%, rgba(124, 92, 255, 0.2) 0%, transparent 62%),
+    radial-gradient(ellipse 60% 48% at 12% 76%, rgba(34, 211, 238, 0.13) 0%, transparent 58%),
+    radial-gradient(ellipse 50% 40% at 50% 42%, rgba(96, 165, 250, 0.08) 0%, transparent 68%),
+    linear-gradient(180deg, #050714 0%, #090d24 52%, #050714 100%);
+  overflow: hidden;
+}
+
+.nebula-cloud {
+  position: absolute;
+  width: 135vw;
+  height: 135vh;
+  top: -18vh;
+  left: -18vw;
+  background:
+    radial-gradient(circle at 26% 30%, rgba(124, 92, 255, 0.14), transparent 40%),
+    radial-gradient(circle at 74% 60%, rgba(56, 189, 248, 0.11), transparent 38%),
+    radial-gradient(circle at 52% 22%, rgba(157, 125, 255, 0.08), transparent 34%);
+  filter: blur(56px);
+  animation: nebulaDrift 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.starfield-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.4px 1.4px at 14% 20%, rgba(235, 232, 255, 0.78), transparent),
+    radial-gradient(1px 1px at 31% 45%, rgba(56, 189, 248, 0.72), transparent),
+    radial-gradient(1.8px 1.8px at 49% 15%, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(1.2px 1.2px at 68% 33%, rgba(180, 167, 255, 0.75), transparent),
+    radial-gradient(1.6px 1.6px at 86% 24%, rgba(56, 189, 248, 0.8), transparent),
+    radial-gradient(1px 1px at 90% 70%, rgba(157, 125, 255, 0.65), transparent),
+    radial-gradient(1.4px 1.4px at 18% 82%, rgba(235, 232, 255, 0.7), transparent),
+    radial-gradient(1.2px 1.2px at 56% 78%, rgba(34, 211, 238, 0.65), transparent);
+  background-size: 520px 520px;
+  animation: starTwinkle 8s ease-in-out infinite alternate;
+}
+
+/* 科技玻璃面板 */
+.magic-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-podium);
+  position: relative;
+  transition: transform 0.35s var(--ease-magic), border-color 0.35s var(--ease-magic), box-shadow 0.35s var(--ease-magic);
+}
+
+.magic-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(56, 189, 248, 0.16) 45%, rgba(124, 92, 255, 0.08));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.magic-glass-hover:hover {
+  transform: translateY(-4px);
+  border-color: var(--glass-border-strong);
+  box-shadow: 0 24px 58px rgba(3, 5, 18, 0.86), var(--glow-purple);
+}
+
+/* TOP 01 边缘节点主推展台 */
+.top01-podium {
+  background:
+    radial-gradient(ellipse 65% 60% at 88% 18%, rgba(245, 158, 11, 0.11), transparent 56%),
+    radial-gradient(ellipse 60% 65% at 12% 88%, rgba(34, 211, 238, 0.13), transparent 58%),
+    linear-gradient(145deg, rgba(19, 24, 62, 0.88) 0%, rgba(9, 13, 36, 0.94) 100%);
+  border: 1px solid rgba(253, 230, 138, 0.38);
+  box-shadow:
+    0 26px 68px rgba(3, 5, 18, 0.86),
+    0 0 40px rgba(124, 92, 255, 0.2),
+    inset 0 1px 0 rgba(253, 230, 138, 0.28);
+  overflow: hidden;
+}
+
+@keyframes nebulaDrift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(2.5%, -2%, 0) scale(1.05); }
+}
+
+@keyframes starTwinkle {
+  0% { opacity: 0.65; }
+  100% { opacity: 1; }
+}
+
+@keyframes coreFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes coreSpin3d {
+  0% { transform: rotateY(0deg) rotateX(14deg) rotateZ(4deg); }
+  50% { transform: rotateY(180deg) rotateX(-10deg) rotateZ(-4deg); }
+  100% { transform: rotateY(360deg) rotateX(14deg) rotateZ(4deg); }
+}
+
+@keyframes ringOrbit {
+  0% { transform: rotateZ(0deg); }
+  100% { transform: rotateZ(360deg); }
+}
+
+@keyframes orbitTrackA {
+  0% { transform: rotateX(66deg) rotateY(-20deg) rotateZ(0deg); }
+  100% { transform: rotateX(66deg) rotateY(-20deg) rotateZ(360deg); }
+}
+
+@keyframes orbitTrackB {
+  0% { transform: rotateX(70deg) rotateY(26deg) rotateZ(360deg); }
+  100% { transform: rotateX(70deg) rotateY(26deg) rotateZ(0deg); }
+}
+
+@keyframes orbitTrackC {
+  0% { transform: rotateX(-58deg) rotateY(12deg) rotateZ(0deg); }
+  100% { transform: rotateX(-58deg) rotateY(12deg) rotateZ(360deg); }
+}
+
+@keyframes pulseBeacon {
+  0%, 100% { opacity: 0.62; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+@keyframes shimmerSweep {
+  0% { transform: translateX(-120%) skewX(-18deg); }
+  100% { transform: translateX(220%) skewX(-18deg); }
+}
+
+.anim-float {
+  animation: coreFloat 5.5s ease-in-out infinite;
+}
+
+.anim-orbit {
+  animation: ringOrbit 24s linear infinite;
+  transform-origin: center;
+}
+
+.anim-portal {
+  animation: pulseBeacon 4.5s ease-in-out infinite;
+}
+
+@media (max-width: 767px) {
+  .nebula-cloud {
+    animation: none;
+    filter: blur(30px);
+  }
+  .magic-glass {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nebula-cloud,
+  .starfield-layer,
+  .anim-float,
+  .anim-orbit,
+  .anim-portal,
+  .beacon-rotor,
+  .orbit-track-a,
+  .orbit-track-b,
+  .orbit-track-c {
+    animation: none !important;
+  }
+  .magic-glass {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,49 @@
+/* 魔法机场 (mofajichang.top) 现代数字紫与深海蓝紫视觉规范 V2.0 */
+:root {
+  /* 主色体系：深海蓝紫黑 / 霓雾紫 / 数字紫 / 电感紫 */
+  --nebula-abyss: #050714;
+  --nebula-deep: #090d24;
+  --midnight-violet: #11163a;
+  --royal-indigo: #1a2154;
+  --crystal-purple: #7c5cff;
+  --lavender-dream: #b4a7ff;
+  --lavender-mist: #ebe8ff;
+
+  /* 辅助色：冰青蓝 / 新荧紫 / 冷金属青 / 琥珀金 */
+  --stardust-blue: #38bdf8;
+  --ice-cyan: #22d3ee;
+  --pink-lilac: #c084fc;
+  --rose-gold: #f59e0b;
+  --rose-gold-soft: #fde68a;
+
+  /* 强调色：亮电紫 / 冰青 / 纯净白 */
+  --electric-purple: #9d7dff;
+  --bright-crystal-blue: #60a5fa;
+  --crystal-white: #f8fafc;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  /* 通透科技玻璃面板 */
+  --glass-bg: rgba(13, 17, 44, 0.66);
+  --glass-bg-elevated: rgba(20, 26, 64, 0.8);
+  --glass-border: rgba(124, 92, 255, 0.25);
+  --glass-border-strong: rgba(56, 189, 248, 0.5);
+  --glass-highlight: rgba(255, 255, 255, 0.09);
+
+  /* 阴影与发光 */
+  --glow-purple: 0 0 32px rgba(124, 92, 255, 0.3);
+  --glow-cyan: 0 0 24px rgba(56, 189, 248, 0.24);
+  --glow-gold: 0 0 32px rgba(245, 158, 11, 0.24);
+  --shadow-podium: 0 20px 52px rgba(3, 5, 18, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+  /* 圆角与字体 */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, monospace;
+
+  --ease-magic: cubic-bezier(0.22, 1, 0.36, 1);
+}

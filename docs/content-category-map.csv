@@ -1,0 +1,59 @@
+slug,category,title,url,chinese_chars
+"airport-multiplier-in-recommendations","机场推荐","机场推荐中的流量倍率是什么意思：计费原理、12家品牌核查与防坑指南","/guides/airport-multiplier-in-recommendations/",10227
+"airport-recommendation-myths","机场推荐","机场推荐常见误区：破除测速迷信、低价陷阱与选型认知偏差","/guides/airport-recommendation-myths/",10146
+"airport-science-faq","机场科普","机场科普 FAQ：新手从概念理解、选型买单到日常排障的 24 个高频问题解答","/guides/airport-science-faq/",10207
+"android-import-subscription","机场使用","Android 如何导入机场订阅：APK 安全校验、主流客户端配置、国产 ROM 保活与分应用代理全指南","/guides/android-import-subscription/",9634
+"clash-verge-rev-guide","机场使用","Clash Verge Rev 机场订阅教程：从核心架构、覆写脚本到 TUN 透明代理的完整工程指南","/guides/clash-verge-rev-guide/",10405
+"how-airport-traffic-works","机场科普","机场流量怎么计算：双向统计、协议封装开销、分流漏损与真实消耗估算","/guides/how-airport-traffic-works/",10224
+"how-to-choose-airport","机场推荐","机场推荐怎么选：从个人场景建模到12家品牌实战决策树","/guides/how-to-choose-airport/",10304
+"how-to-choose-node-regions","机场科普","节点地区怎么选：香港、日本、新加坡、美国及小众地区的物理延迟、解锁与风控差异","/guides/how-to-choose-node-regions/",10098
+"how-to-compare-airport-lines","机场推荐","机场推荐中的线路怎么比：IPLC、IEPL、BGP中转与双入口冗余深度解析","/guides/how-to-compare-airport-lines/",10160
+"how-to-compare-airport-plans","机场推荐","机场推荐中的套餐怎么比：单位流量核算、梯度阶梯与12家品牌资费拆解","/guides/how-to-compare-airport-plans/",10037
+"how-to-identify-brands-in-magic-nav","魔法导航","魔法导航中的机场品牌如何识别：真伪域名校验、参数核查与品牌画像方法论","/guides/how-to-identify-brands-in-magic-nav/",10315
+"how-to-read-airport-ranking","机场推荐","机场推荐榜单怎么看：识别商业展位、核验标准与12家榜单结构拆解","/guides/how-to-read-airport-ranking/",10134
+"how-to-read-brand-archive","机场科普","机场品牌资料怎么看：学会拆解官网参数、核验状态、冲突记录与商业披露边界","/guides/how-to-read-brand-archive/",10163
+"ios-import-subscription","机场使用","iOS 如何导入机场订阅：外区 Apple ID 安全规范、主流客户端对比、多方式导入与蜂窝网络调优","/guides/ios-import-subscription/",9445
+"iplc-iepl-bgp-explained","机场科普","IPLC / IEPL / BGP 是什么：跨境专线与三网中转的技术原理、成本边界及辨伪方法","/guides/iplc-iepl-bgp-explained/",10181
+"is-magic-nav-airport-directory","魔法导航","魔法导航是否等于机场导航：概念重合度、功能外延与生态边界辨析","/guides/is-magic-nav-airport-directory/",10144
+"macos-import-subscription","机场使用","macOS 如何导入机场订阅：Apple Silicon 与 Intel 架构选型、Gatekeeper 处理及终端代理全指南","/guides/macos-import-subscription/",9673
+"magic-internet-and-airports","魔法上网","魔法上网与机场推荐之间的关系：从技术需求到理性选型的完整映射","/guides/magic-internet-and-airports/",10097
+"magic-internet-beginner-guide","魔法上网","魔法上网入门完整指南：从零安装客户端、选购订阅到规则分流与排错全流程","/guides/magic-internet-beginner-guide/",10178
+"magic-internet-meaning","魔法上网","魔法上网是什么意思：黑话词典、三层技术结构与真实消费语境拆解","/guides/magic-internet-meaning/",10416
+"magic-internet-myths","魔法上网","魔法上网的常见理解误区：十大高频认知偏差与技术纠偏指南","/guides/magic-internet-myths/",10228
+"magic-internet-use-cases","魔法上网","魔法上网常见使用场景：七大高频需求的配置策略、流量精算与选型对照","/guides/magic-internet-use-cases/",10132
+"magic-nav-and-airport-choice","魔法导航","魔法导航与机场选择关系：从信息筛选到低成本试错的五步决策模型","/guides/magic-nav-and-airport-choice/",10120
+"magic-nav-vs-magic-internet","魔法导航","魔法导航与魔法上网有什么区别：入口索引层与传输工具层的完整拆解","/guides/magic-nav-vs-magic-internet/",10011
+"magic-navigation-faq","魔法导航","魔法导航常见问题解答：关于收录标准、排名逻辑、优惠码与账号安全的深度释疑","/guides/magic-navigation-faq/",10272
+"magic-navigation-meaning","魔法导航","魔法导航是什么意思：术语溯源、语义拆解与行业黑话对照指南","/guides/magic-navigation-meaning/",10109
+"magic-tools-vs-services","魔法上网","魔法上网工具与服务的区别：客户端内核、全平台软件矩阵与订阅服务边界全解","/guides/magic-tools-vs-services/",10127
+"mihomo-subscription-setup","机场使用","Mihomo 机场订阅教程：内核配置架构、Proxy-Providers 热加载与多平台部署实战","/guides/mihomo-subscription-setup/",10194
+"monthly-vs-annual-plans","机场推荐","机场推荐中的月付和年付区别：成本差、跑路风险与12家品牌周期对比","/guides/monthly-vs-annual-plans/",10292
+"node-connection-troubleshooting","机场使用","节点连接失败排查：从本地系统时钟、浏览器插件冲突到内核 Debug 日志的逐层排障手册","/guides/node-connection-troubleshooting/",9634
+"pre-purchase-checklist","机场科普","机场购买前核对清单：下单前 15 项必查安全、线路、计费与客户端自检条目","/guides/pre-purchase-checklist/",10230
+"shadowrocket-usage-guide","机场使用","Shadowrocket 机场订阅教程：iOS 与 iPadOS 客户端导入、规则分流、场景切换与内存优化指南","/guides/shadowrocket-usage-guide/",10091
+"sing-box-subscription-guide","机场使用","sing-box 机场订阅教程：通用代理平台架构、JSON 配置转换、SRS 规则集与 1.11+ 新版语法实战","/guides/sing-box-subscription-guide/",9751
+"subscription-update-troubleshooting","机场使用","机场订阅更新失败排查：从代理死循环、HTTP 状态码解析到 DNS 与格式校验的系统级诊断","/guides/subscription-update-troubleshooting/",9594
+"top-ranking-complete-guide","机场推荐","机场推荐完整指南：从线路架构、倍率核算到12家品牌实务选型","/guides/top-ranking-complete-guide/",11284
+"traffic-multiplier-explained","机场科普","机场倍率是什么意思：1x、2x、0.5x 的计费逻辑、隐形陷阱与真实单价换算","/guides/traffic-multiplier-explained/",10091
+"trial-and-refund-in-airports","机场推荐","机场推荐中的试用和退款怎么看：行业底层逻辑、12家政策核查与低成本试错指南","/guides/trial-and-refund-in-airports/",10004
+"what-is-airport-line","机场科普","机场线路是什么意思：直连、中转、专线、入口与落地的完整网络链路剖析","/guides/what-is-airport-line/",10077
+"what-is-airport-package","机场科普","机场套餐是什么意思：周期计费、流量配额、并发设备与隐藏限制全解","/guides/what-is-airport-package/",10042
+"what-is-airport-proxy","机场科普","机场是什么：跨境代理订阅服务的技术原理、架构演进与行业术语拆解","/guides/what-is-airport-proxy/",10382
+"what-is-magic-internet","魔法上网","什么是魔法上网：底层原理、传输架构与技术边界全解","/guides/what-is-magic-internet/",10306
+"what-is-magic-navigation","魔法导航","什么是魔法导航：跨境网络入口聚合页的架构逻辑、信息边界与核验机制","/guides/what-is-magic-navigation/",10812
+"what-to-check-on-magic-nav","魔法导航","魔法导航页面应该看什么信息：从价格表到核验状态的 10 项必查清单","/guides/what-to-check-on-magic-nav/",10064
+"what-to-look-for-in-airports","机场推荐","机场推荐看什么：拆解线路、倍率、协议、并发与风控五大核心指标","/guides/what-to-look-for-in-airports/",10122
+"why-magic-internet-links-to-airports","魔法上网","魔法上网为什么会和机场联系在一起：历史演进、纸飞机隐喻与基础设施供应链","/guides/why-magic-internet-links-to-airports/",10115
+"windows-import-subscription","机场使用","Windows 如何导入机场订阅：主流客户端选型、四种导入路径与系统级网络排坑指南","/guides/windows-import-subscription/",10116
+"dalaoyun","品牌深度档案","大佬云 DaLaoYun 深度评测与选购档案","/brands/dalaoyun/",10215
+"edge-node","品牌深度档案","边缘节点 EdgeNova 深度评测与选购档案","/brands/edge-node/",10487
+"guangnianti","品牌深度档案","光年梯 Lightyear 深度评测与选购档案","/brands/guangnianti/",10121
+"huanqiuti","品牌深度档案","环球梯 HuanQiuTi 深度评测与选购档案","/brands/huanqiuti/",10112
+"jilianyun","品牌深度档案","极连云 JiLianYun 深度评测与选购档案","/brands/jilianyun/",10079
+"kexinyun","品牌深度档案","可信云 Kosing Cloud 深度评测与选购档案","/brands/kexinyun/",10153
+"kuaili","品牌深度档案","快狸 KuaiLi 深度评测与选购档案","/brands/kuaili/",10243
+"liulianyun","品牌深度档案","榴莲云 LiuLianYun 深度评测与选购档案","/brands/liulianyun/",10067
+"shandianshu","品牌深度档案","闪电鼠 ShanDianShu 深度评测与选购档案","/brands/shandianshu/",10062
+"shenxing","品牌深度档案","神行加速 ShenXing 深度评测与选购档案","/brands/shenxing/",10071
+"sujie","品牌深度档案","速界 SpeedWorld 深度评测与选购档案","/brands/sujie/",10096
+"yunjiexian","品牌深度档案","云界线 YunJieXian 深度评测与选购档案","/brands/yunjiexian/",10012

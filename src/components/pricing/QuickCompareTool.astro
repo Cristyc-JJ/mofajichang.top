@@ -1,0 +1,239 @@
+---
+import { COMPARISON_ROWS } from '@/data/packages';
+
+interface Props {
+  defaultSelected?: string[];
+}
+
+const { defaultSelected = ['edge-node', 'jilianyun', 'guangnianti', 'sujie'] } = Astro.props;
+---
+<div class="compare-tool magic-glass" data-compare-tool>
+  <div class="compare-picker">
+    <div class="compare-picker__head">
+      <strong>选择 2–5 家机场进行横向参数对比：</strong>
+      <span class="compare-hint" data-compare-status>已选择 {defaultSelected.length} 家（支持 2–5 家）</span>
+    </div>
+
+    <div class="compare-pills" role="group" aria-label="选择要对比的机场品牌">
+      {COMPARISON_ROWS.map((row) => {
+        const checked = defaultSelected.includes(row.slug);
+        return (
+          <label class:list={['compare-pill', { 'is-selected': checked }]}>
+            <input
+              type="checkbox"
+              value={row.slug}
+              checked={checked}
+              data-compare-checkbox
+            />
+            <span>{String(row.rank).padStart(2, '0')} · {row.name}</span>
+          </label>
+        );
+      })}
+    </div>
+  </div>
+
+  <div class="magic-table-wrap">
+    <table class="magic-table compare-table" data-compare-table>
+      <thead>
+        <tr>
+          <th>对比维度</th>
+          {COMPARISON_ROWS.map((row) => (
+            <th
+              data-col-slug={row.slug}
+              style={defaultSelected.includes(row.slug) ? '' : 'display:none;'}
+            >
+              <div class="ct-head">
+                <span>TOP {String(row.rank).padStart(2, '0')}</span>
+                <a href={`/brands/${row.slug}/`}>{row.name}</a>
+              </div>
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>月付价格</th>
+          {COMPARISON_ROWS.map((row) => (
+            <td data-col-slug={row.slug} style={defaultSelected.includes(row.slug) ? '' : 'display:none;'}>{row.monthly}</td>
+          ))}
+        </tr>
+        <tr>
+          <th>季付价格</th>
+          {COMPARISON_ROWS.map((row) => (
+            <td data-col-slug={row.slug} style={defaultSelected.includes(row.slug) ? '' : 'display:none;'}>{row.quarterly}</td>
+          ))}
+        </tr>
+        <tr>
+          <th>半年付价格</th>
+          {COMPARISON_ROWS.map((row) => (
+            <td data-col-slug={row.slug} style={defaultSelected.includes(row.slug) ? '' : 'display:none;'}>{row.semiannual}</td>
+          ))}
+        </tr>
+        <tr>
+          <th>年付价格</th>
+          {COMPARISON_ROWS.map((row) => (
+            <td data-col-slug={row.slug} style={defaultSelected.includes(row.slug) ? '' : 'display:none;'}>{row.annual}</td>
+          ))}
+        </tr>
+        <tr>
+          <th>一次性套餐</th>
+          {COMPARISON_ROWS.map((row) => (
+            <td data-col-slug={row.slug} style={defaultSelected.includes(row.slug) ? '' : 'display:none;'}>{row.onetime}</td>
+          ))}
+        </tr>
+        <tr>
+          <th>流量配额</th>
+          {COMPARISON_ROWS.map((row) => (
+            <td data-col-slug={row.slug} style={defaultSelected.includes(row.slug) ? '' : 'display:none;'}>{row.trafficQuota}</td>
+          ))}
+        </tr>
+        <tr>
+          <th>流量倍率</th>
+          {COMPARISON_ROWS.map((row) => (
+            <td data-col-slug={row.slug} style={defaultSelected.includes(row.slug) ? '' : 'display:none;'}>{row.multiplierRule}</td>
+          ))}
+        </tr>
+        <tr>
+          <th>线路类型</th>
+          {COMPARISON_ROWS.map((row) => (
+            <td data-col-slug={row.slug} style={defaultSelected.includes(row.slug) ? '' : 'display:none;'}>{row.lineType}</td>
+          ))}
+        </tr>
+        <tr>
+          <th>支持协议</th>
+          {COMPARISON_ROWS.map((row) => (
+            <td data-col-slug={row.slug} style={defaultSelected.includes(row.slug) ? '' : 'display:none;'}>{row.protocols}</td>
+          ))}
+        </tr>
+        <tr>
+          <th>设备并发</th>
+          {COMPARISON_ROWS.map((row) => (
+            <td data-col-slug={row.slug} style={defaultSelected.includes(row.slug) ? '' : 'display:none;'}>{row.deviceConcurrency}</td>
+          ))}
+        </tr>
+        <tr>
+          <th>优惠信息</th>
+          {COMPARISON_ROWS.map((row) => (
+            <td data-col-slug={row.slug} style={defaultSelected.includes(row.slug) ? '' : 'display:none;'}>{row.discountInfo}</td>
+          ))}
+        </tr>
+        <tr>
+          <th>直达入口</th>
+          {COMPARISON_ROWS.map((row) => (
+            <td data-col-slug={row.slug} style={defaultSelected.includes(row.slug) ? '' : 'display:none;'}>
+              <a href={row.registerUrl} target="_blank" rel="noopener noreferrer nofollow" class="btn-magic btn-magic-outline" style="padding:7px 12px;min-height:34px;font-size:0.82rem;">
+                官网注册 ↗
+              </a>
+            </td>
+          ))}
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('[data-compare-tool]').forEach((root) => {
+      const checkboxes = Array.from(root.querySelectorAll('[data-compare-checkbox]'));
+      const statusEl = root.querySelector('[data-compare-status]');
+
+      function sync(changedEl) {
+        const selected = checkboxes.filter((c) => c.checked).map((c) => c.value);
+        if (selected.length < 2 && changedEl) {
+          changedEl.checked = true;
+          if (statusEl) statusEl.textContent = '至少保留 2 家品牌进行对比';
+          return;
+        }
+        if (selected.length > 5 && changedEl) {
+          changedEl.checked = false;
+          if (statusEl) statusEl.textContent = '最多支持同时对比 5 家品牌';
+          return;
+        }
+        checkboxes.forEach((c) => {
+          c.closest('.compare-pill')?.classList.toggle('is-selected', c.checked);
+        });
+        const activeSet = new Set(checkboxes.filter((c) => c.checked).map((c) => c.value));
+        root.querySelectorAll('[data-col-slug]').forEach((cell) => {
+          const slug = cell.getAttribute('data-col-slug');
+          cell.style.display = activeSet.has(slug) ? '' : 'none';
+        });
+        if (statusEl) {
+          statusEl.textContent = `已选择 ${activeSet.size} 家（支持 2–5 家）`;
+        }
+      }
+
+      checkboxes.forEach((cb) => cb.addEventListener('change', () => sync(cb)));
+    });
+  })();
+</script>
+
+<style>
+  .compare-tool {
+    padding: 22px;
+  }
+
+  .compare-picker {
+    margin-bottom: 18px;
+  }
+
+  .compare-picker__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 0.94rem;
+  }
+
+  .compare-hint {
+    color: var(--stardust-blue);
+    font-size: 0.86rem;
+  }
+
+  .compare-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .compare-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text-secondary);
+    background: rgba(14, 7, 34, 0.72);
+    border: 1px solid rgba(168, 85, 247, 0.25);
+    user-select: none;
+  }
+
+  .compare-pill input {
+    accent-color: #a855f7;
+  }
+
+  .compare-pill.is-selected {
+    color: var(--crystal-white);
+    background: rgba(124, 58, 237, 0.3);
+    border-color: rgba(192, 132, 252, 0.65);
+  }
+
+  .ct-head {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .ct-head span {
+    font-size: 11px;
+    color: var(--stardust-blue);
+  }
+
+  .ct-head a {
+    color: var(--crystal-white);
+  }
+</style>

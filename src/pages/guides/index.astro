@@ -1,0 +1,127 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { buildBreadcrumbSchema } from '@/data/seo';
+
+const allGuides = await getCollection('guides');
+const categories = ['魔法上网', '魔法导航', '机场推荐', '机场科普', '机场使用'] as const;
+---
+<BaseLayout
+  title="魔法上网与机场推荐专题指南矩阵｜魔法机场 mofajichang.top"
+  description="围绕魔法上网、魔法导航、机场推荐、机场科普与客户端使用五大专题建设的深度长文内容矩阵，配合 12 家机场品牌独立档案构成完整知识体系。"
+  canonicalPath="/guides/"
+  schemas={[
+    buildBreadcrumbSchema([
+      { name: '首页', url: '/' },
+      { name: '指南矩阵', url: '/guides/' },
+    ]),
+  ]}
+>
+  <section class="section-block">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span>/</span>
+        <span>指南矩阵</span>
+      </nav>
+
+      <div class="magic-glass" style="padding:26px;margin-bottom:28px;">
+        <span class="section-eyebrow">CONTENT MATRIX · {allGuides.length} 篇深度专题</span>
+        <h1 class="section-title" style="font-size:clamp(1.7rem,3vw,2.4rem);">魔法上网与机场推荐专题矩阵</h1>
+        <p class="section-desc">
+          全部文章围绕「魔法上网」与「机场推荐」核心业务展开，覆盖概念解释、魔法导航识别、榜单解读、技术科普与主流客户端配置，每篇正式长文均经过万字深度撰写与事实核验。
+        </p>
+
+        <div class="cat-jump">
+          {categories.map((cat) => (
+            <a href={`#cat-${cat}`} class="cat-pill">{cat}</a>
+          ))}
+        </div>
+      </div>
+
+      {categories.map((cat) => {
+        const items = allGuides.filter((g) => g.data.category === cat);
+        if (items.length === 0) return null;
+        return (
+          <div id={`cat-${cat}`} style="margin-bottom:38px;scroll-margin-top:86px;">
+            <h2 class="section-title" style="font-size:1.45rem;margin-bottom:16px;">{cat}专题（{items.length} 篇）</h2>
+            <div class="guides-grid">
+              {items.map((g) => (
+                <a href={`/guides/${g.id}/`} class="guide-card magic-glass magic-glass-hover">
+                  <div class="gc-meta">
+                    <span class="badge badge-purple">{g.data.category}</span>
+                    <span>{g.data.readingTime} · {g.data.updatedAt}</span>
+                  </div>
+                  <h3>{g.data.title}</h3>
+                  <p>{g.data.description}</p>
+                  <span class="gc-more">阅读万字长文 →</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .cat-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .cat-pill {
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--lavender-mist);
+    background: rgba(13, 17, 44, 0.78);
+    border: 1px solid rgba(124, 92, 255, 0.35);
+  }
+  .cat-pill:hover {
+    border-color: var(--ice-cyan);
+    color: #fff;
+  }
+  .guides-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .guide-card {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .gc-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+  .guide-card h3 {
+    margin: 0;
+    font-size: 1.08rem;
+    color: var(--crystal-white);
+  }
+  .guide-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+  .gc-more {
+    margin-top: auto;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--stardust-blue);
+  }
+  @media (max-width: 760px) {
+    .guides-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

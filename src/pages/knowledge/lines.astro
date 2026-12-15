@@ -1,0 +1,95 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { BRANDS } from '@/data/brands';
+import { buildBreadcrumbSchema } from '@/data/seo';
+---
+<BaseLayout
+  title="机场线路知识中心：IPLC、IEPL 与 BGP 中转深度解析｜魔法机场"
+  description="详细对比 IPLC 国际私有专线、IEPL 国际以太网专线与 BGP 三网优化中转的技术特点，并对照 12 家收录机场品牌的线路架构分布。"
+  canonicalPath="/knowledge/lines/"
+  schemas={[
+    buildBreadcrumbSchema([
+      { name: '首页', url: '/' },
+      { name: '机场科普', url: '/knowledge/' },
+      { name: '机场线路知识', url: '/knowledge/lines/' },
+    ]),
+  ]}
+>
+  <section class="section-block">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><a href="/knowledge/">机场科普</a><span>/</span><span>机场线路知识</span>
+      </nav>
+
+      <div class="magic-glass" style="padding:26px;margin-bottom:24px;">
+        <span class="section-eyebrow">LINE ARCHITECTURE · IPLC / IEPL / BGP</span>
+        <h1 class="section-title">机场线路知识中心：IPLC / IEPL / BGP</h1>
+        <p class="section-desc">
+          不同机场常宣传「全线 IPLC」「IEPL 企业级专线」或「BGP 三网优化」。下表拆解三类主流线路架构的本质差异，并列出 12 家收录品牌的对应归类。
+        </p>
+      </div>
+
+      <div class="magic-table-wrap" style="margin-bottom:26px;">
+        <table class="magic-table">
+          <thead>
+            <tr>
+              <th>线路类型</th>
+              <th>传输路径特征</th>
+              <th>常见适用场景</th>
+              <th>本站收录品牌代表</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>IPLC 专线</strong></td>
+              <td>跨境内网点对点专线通道，绕过公网国际出口拥堵段</td>
+              <td>高频主力办公、流媒体与对晚高峰抖动敏感场景</td>
+              <td>边缘节点（TOP 01 主推）、极连云、光年梯、榴莲云（IPLC/IEPL组合）</td>
+            </tr>
+            <tr>
+              <td><strong>IEPL 专线</strong></td>
+              <td>国际以太网专线传输，兼顾多入口冗余与专线传输效率</td>
+              <td>多端并发、日常办公与均衡流媒体负载</td>
+              <td>速界、可信云、云界线、大佬云、闪电鼠、神行加速</td>
+            </tr>
+            <tr>
+              <td><strong>BGP 中转 + 专线</strong></td>
+              <td>国内多线 BGP 入口调度结合专线备份</td>
+              <td>三网混合宽带接入、低预算月付入门试错</td>
+              <td>快狸、环球梯</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title" style="font-size:1.4rem;margin-bottom:14px;">12 家机场线路架构核验清单</h2>
+      <div class="magic-table-wrap" style="margin-bottom:26px;">
+        <table class="magic-table">
+          <thead>
+            <tr><th>TOP</th><th>品牌</th><th>线路类型</th><th>节点覆盖参考</th><th>档案入口</th></tr>
+          </thead>
+          <tbody>
+            {BRANDS.map((b) => (
+              <tr>
+                <td>{String(b.rank).padStart(2, '0')}</td>
+                <td><strong>{b.name}</strong></td>
+                <td>{b.lineType}</td>
+                <td>{b.nodeRegions}</td>
+                <td><a href={`/brands/${b.slug}/`}>查看档案 →</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="magic-glass" style="padding:20px;">
+        <h3 style="margin:0 0 10px;">延伸阅读</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;">
+          <a href="/guides/iplc-iepl-bgp-explained/" class="btn-magic btn-magic-outline">IPLC / IEPL / BGP 是什么 →</a>
+          <a href="/guides/what-is-airport-line/" class="btn-magic btn-magic-outline">机场线路是什么意思 →</a>
+          <a href="/guides/how-to-choose-node-regions/" class="btn-magic btn-magic-outline">节点地区怎么选 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

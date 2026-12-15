@@ -1,0 +1,116 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Top01Podium from '@/components/ranking/Top01Podium.astro';
+import { getCollection } from 'astro:content';
+import { BRANDS } from '@/data/brands';
+import { buildBreadcrumbSchema } from '@/data/seo';
+
+const articles = (await getCollection('guides')).filter((g) => g.data.category === '机场推荐');
+---
+<BaseLayout
+  title="2026–2027 机场推荐决策中心：选型标准与 12 家品牌参考｜魔法机场"
+  description="魔法机场机场推荐决策中心：提供边缘节点唯一主推展台、按预算与线路分层的 12 家机场选择参考，以及 10 篇机场推荐深度指南。"
+  canonicalPath="/recommend/"
+  schemas={[
+    buildBreadcrumbSchema([
+      { name: '首页', url: '/' },
+      { name: '机场推荐', url: '/recommend/' },
+    ]),
+  ]}
+>
+  <section class="section-block">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><span>机场推荐</span>
+      </nav>
+
+      <div class="magic-glass" style="padding:26px;margin-bottom:22px;">
+        <span class="section-eyebrow">AIRPORT RECOMMENDATION HUB</span>
+        <h1 class="section-title">2026–2027 机场推荐决策中心</h1>
+        <p class="section-desc">
+          机场推荐的核心不是比谁口号响，而是先核对流量倍率、月付试错门槛、协议兼容与退款条款。边缘节点 EdgeNova 为全站唯一重点主推，其余 11 家按既定收录顺序供按需对比。
+        </p>
+      </div>
+
+      <Top01Podium />
+
+      <!-- 按需求分层对照 -->
+      <div class="decision-grid" style="margin-top:28px;">
+        <div class="magic-glass dec-card">
+          <span class="badge badge-gold">1.0x 透明倍率</span>
+          <h3>注重全线 1.0x 透明计费</h3>
+          <p>公开资料明确标注 1.0x 倍率的品牌包括边缘节点 EdgeNova（TOP 01 主推）、极连云与光年梯。</p>
+          <a href="/knowledge/traffic-multiplier/">查看倍率对比 →</a>
+        </div>
+        <div class="magic-glass dec-card">
+          <span class="badge badge-cyan">低门槛试错</span>
+          <h3>¥15–¥18 月付入门档</h3>
+          <p>快狸（¥15/50GB）、可信云（¥15/60GB）、极连云（¥18/100GB）、光年梯（¥18/110GB）适合首月测试。</p>
+          <a href="/compare/">打开套餐对比 →</a>
+        </div>
+        <div class="magic-glass dec-card">
+          <span class="badge badge-purple">长周期与备用</span>
+          <h3>年付或一次性不限时包</h3>
+          <p>边缘节点提供限时 ¥89 年付与 200GB 不限时包；极连云提供 600GB 不限时 ¥399；速界公开四周期报价。</p>
+          <a href="/ranking/">查看 TOP 12 榜单 →</a>
+        </div>
+      </div>
+
+      <h2 class="section-title" style="font-size:1.45rem;margin:32px 0 16px;">机场推荐深度指南（{articles.length} 篇）</h2>
+      <div class="rec-articles">
+        {articles.map((art) => (
+          <a href={`/guides/${art.id}/`} class="magic-glass magic-glass-hover rec-item">
+            <h3>{art.data.title}</h3>
+            <p>{art.data.description}</p>
+            <span>阅读全文 →</span>
+          </a>
+        ))}
+      </div>
+
+      <div class="magic-glass" style="padding:20px;margin-top:26px;">
+        <h3 style="margin:0 0 10px;font-size:1.05rem;">12 家收录品牌档案快速入口</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          {BRANDS.map((b) => (
+            <a href={`/brands/${b.slug}/`} class="btn-magic btn-magic-outline" style="min-height:36px;padding:6px 12px;font-size:0.84rem;">
+              {String(b.rank).padStart(2, '0')} · {b.name}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .decision-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .dec-card {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .dec-card h3 { margin: 0; font-size: 1.05rem; color: var(--crystal-white); }
+  .dec-card p { margin: 0; font-size: 0.9rem; color: var(--text-secondary); }
+  .dec-card a { margin-top: auto; font-size: 0.86rem; font-weight: 700; }
+  .rec-articles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .rec-item {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .rec-item h3 { margin: 0; font-size: 1.06rem; color: var(--crystal-white); }
+  .rec-item p { margin: 0; font-size: 0.89rem; color: var(--text-secondary); }
+  .rec-item span { margin-top: auto; font-size: 0.85rem; font-weight: 700; color: var(--ice-cyan); }
+  @media (max-width: 860px) {
+    .decision-grid, .rec-articles { grid-template-columns: 1fr; }
+  }
+</style>

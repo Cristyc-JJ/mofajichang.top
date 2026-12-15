@@ -1,0 +1,436 @@
+---
+import { PRIMARY_BRAND } from '@/data/brands';
+import { PRIMARY_NAV } from '@/data/navigation';
+
+const currentPath = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="/" class="site-logo" aria-label="魔法机场首页">
+      <img src="/logos/magic-airport-logo.svg" alt="魔法机场 Logo" class="site-logo__desktop" width="188" height="48" />
+      <img src="/logos/magic-airport-mobile.svg" alt="魔法机场" class="site-logo__mobile" width="142" height="38" />
+    </a>
+
+    <!-- 桌面端 Mega Menu 一级导航 -->
+    <nav class="mega-nav" aria-label="主导航">
+      <ul class="mega-nav__list">
+        {PRIMARY_NAV.map((item) => {
+          const active = item.href === '/'
+            ? currentPath === '/'
+            : currentPath.startsWith(item.href);
+          return (
+            <li class="mega-nav__item">
+              <a href={item.href} class:list={['mega-nav__link', { 'is-active': active }]}>
+                <span>{item.label}</span>
+                <svg class="mega-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+
+              <div class="mega-panel magic-glass" role="region" aria-label={`${item.label}二级菜单`}>
+                <div class="mega-panel__head">
+                  <strong>{item.label}</strong>
+                  <p>{item.summary}</p>
+                </div>
+                <div class:list={['mega-panel__groups', { 'is-single': item.groups.length === 1 }]}>
+                  {item.groups.map((grp) => (
+                    <div class="mega-group">
+                      <span class="mega-group__title">{grp.groupTitle}</span>
+                      <ul class="mega-group__list">
+                        {grp.items.map((sub) => (
+                          <li>
+                            <a href={sub.href} class="mega-sublink">
+                              <span>{sub.label}</span>
+                              {sub.badge && <span class="mega-subbadge">{sub.badge}</span>}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <button type="button" class="icon-btn" data-open-search aria-label="全站搜索" title="全站搜索">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+        </svg>
+        <span class="search-label">搜索</span>
+      </button>
+
+      <a href={`/brands/${PRIMARY_BRAND.slug}/`} class="btn-magic btn-magic-gold header-cta">
+        TOP 01 边缘节点
+      </a>
+
+      <button type="button" id="mobile-menu-toggle" class="mobile-toggle" aria-label="打开菜单" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 移动端可折叠抽屉（一级 + 二级全可点击） -->
+  <div id="mobile-drawer" class="mobile-drawer" hidden>
+    <div class="container mobile-drawer__inner">
+      <a href={`/brands/${PRIMARY_BRAND.slug}/`} class="btn-magic btn-magic-gold" style="width:100%;margin-bottom:6px;">
+        TOP 01 唯一主推：边缘节点 EdgeNova
+      </a>
+
+      {PRIMARY_NAV.map((item) => (
+        <details class="mob-acc">
+          <summary>
+            <span>{item.label}</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </summary>
+          <div class="mob-acc__body">
+            <a href={item.href} class="mob-sublink is-main">进入{item.label}首页 →</a>
+            {item.groups.flatMap((g) => g.items).map((sub) => (
+              <a href={sub.href} class="mob-sublink">{sub.label}</a>
+            ))}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    const toggle = document.getElementById('mobile-menu-toggle');
+    const drawer = document.getElementById('mobile-drawer');
+    if (toggle && drawer) {
+      toggle.addEventListener('click', () => {
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!expanded));
+        drawer.hidden = expanded;
+      });
+    }
+
+    // 防止桌面端 Mega Menu 超出右侧视口边界
+    document.querySelectorAll('.mega-nav__item').forEach((item) => {
+      const panel = item.querySelector('.mega-panel');
+      if (!panel) return;
+      item.addEventListener('mouseenter', () => {
+        panel.style.left = '0';
+        panel.style.right = 'auto';
+        const rect = panel.getBoundingClientRect();
+        if (rect.right > window.innerWidth - 16) {
+          panel.style.left = 'auto';
+          panel.style.right = '0';
+        }
+      });
+    });
+  })();
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: rgba(5, 7, 20, 0.86);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(124, 92, 255, 0.25);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 68px;
+  }
+
+  .site-logo {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .site-logo__mobile {
+    display: none;
+  }
+
+  .mega-nav {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .mega-nav__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 2px 4px;
+    list-style: none;
+    margin: 0;
+    padding: 6px 0;
+  }
+
+  .mega-nav__item {
+    position: relative;
+  }
+
+  .mega-nav__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 9px;
+    border-radius: 9px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    transition: color 0.2s ease, background 0.2s ease;
+  }
+
+  .mega-nav__link:hover,
+  .mega-nav__link.is-active,
+  .mega-nav__item:hover > .mega-nav__link {
+    color: var(--crystal-white);
+    background: rgba(124, 92, 255, 0.22);
+  }
+
+  .mega-chevron {
+    opacity: 0.65;
+    transition: transform 0.2s ease;
+  }
+
+  .mega-nav__item:hover .mega-chevron {
+    transform: rotate(180deg);
+  }
+
+  .mega-panel {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    width: max-content;
+    min-width: 380px;
+    max-width: min(560px, calc(100vw - 32px));
+    padding: 18px;
+    background: rgba(9, 13, 36, 0.96);
+    border: 1px solid rgba(124, 92, 255, 0.38);
+    border-radius: 16px;
+    box-shadow: 0 24px 60px rgba(3, 5, 18, 0.9);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    z-index: 80;
+  }
+
+  .mega-nav__item:hover .mega-panel,
+  .mega-nav__item:focus-within .mega-panel {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .mega-panel__head {
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(124, 92, 255, 0.18);
+  }
+
+  .mega-panel__head strong {
+    display: block;
+    font-size: 0.98rem;
+    color: var(--crystal-white);
+  }
+
+  .mega-panel__head p {
+    margin: 3px 0 0;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .mega-panel__groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 18px;
+  }
+
+  .mega-panel__groups.is-single {
+    grid-template-columns: 1fr;
+  }
+
+  .mega-group__title {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--ice-cyan);
+    margin-bottom: 6px;
+  }
+
+  .mega-group__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .mega-sublink {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 8px;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+  }
+
+  .mega-sublink:hover {
+    background: rgba(124, 92, 255, 0.2);
+    color: #fff;
+  }
+
+  .mega-subbadge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.22);
+    color: var(--rose-gold-soft);
+    border: 1px solid rgba(253, 230, 138, 0.45);
+  }
+
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 38px;
+    padding: 0 11px;
+    border-radius: 10px;
+    border: 1px solid rgba(124, 92, 255, 0.35);
+    background: rgba(13, 17, 44, 0.8);
+    color: var(--lavender-mist);
+    cursor: pointer;
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+
+  .header-cta {
+    padding: 8px 13px;
+    min-height: 38px;
+    font-size: 0.82rem;
+  }
+
+  .mobile-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 38px;
+    height: 38px;
+    padding: 8px;
+    border-radius: 10px;
+    border: 1px solid rgba(124, 92, 255, 0.35);
+    background: rgba(13, 17, 44, 0.8);
+    cursor: pointer;
+  }
+
+  .mobile-toggle span {
+    display: block;
+    height: 2px;
+    width: 100%;
+    background: var(--lavender-mist);
+    border-radius: 2px;
+  }
+
+  .mobile-drawer {
+    border-top: 1px solid rgba(124, 92, 255, 0.22);
+    background: rgba(5, 7, 20, 0.98);
+    max-height: calc(100vh - 68px);
+    overflow-y: auto;
+  }
+
+  .mobile-drawer__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-block: 14px 24px;
+  }
+
+  .mob-acc {
+    border-radius: 12px;
+    background: rgba(13, 17, 44, 0.72);
+    border: 1px solid rgba(124, 92, 255, 0.2);
+  }
+
+  .mob-acc summary {
+    padding: 11px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 0.94rem;
+    color: var(--crystal-white);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .mob-acc__body {
+    padding: 0 12px 12px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .mob-sublink {
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: rgba(9, 13, 36, 0.75);
+    color: var(--text-secondary);
+    font-size: 0.84rem;
+  }
+
+  .mob-sublink.is-main {
+    grid-column: 1 / -1;
+    color: var(--ice-cyan);
+    font-weight: 700;
+  }
+
+  @media (max-width: 1180px) {
+    .mega-nav,
+    .header-cta {
+      display: none;
+    }
+    .mobile-toggle {
+      display: inline-flex;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .site-logo__desktop {
+      display: none;
+    }
+    .site-logo__mobile {
+      display: block;
+    }
+    .search-label {
+      display: none;
+    }
+  }
+</style>

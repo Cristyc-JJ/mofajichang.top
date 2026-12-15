@@ -1,0 +1,356 @@
+---
+import { PRIMARY_BRAND } from '@/data/brands';
+
+const brand = PRIMARY_BRAND;
+---
+<section class="top01-podium magic-glass" aria-labelledby="top01-title">
+  <!-- 极光扫光特效 -->
+  <div class="podium-shimmer" aria-hidden="true"></div>
+
+  <!-- 顶部主推展台条 -->
+  <div class="podium-crown-bar">
+    <div class="podium-crown-left">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="crown-icon" aria-hidden="true"><polygon points="12,2 21,12 12,22 3,12" /></svg>
+      <span class="badge badge-gold">TOP 01 · 全站唯一重点主推展台</span>
+      <span class="badge badge-cyan">{brand.verificationStatus} · {brand.verificationDate}</span>
+    </div>
+    <div class="podium-highlight-chips">
+      <span class="hl-chip">全线 IPLC 专线</span>
+      <span class="hl-chip">1.0x 透明倍率</span>
+      <span class="hl-chip">折后 ¥17.6/月起</span>
+    </div>
+  </div>
+
+  <div class="top01-grid">
+    <div class="top01-left">
+      <div class="top01-brand-head">
+        <!-- 3D 悬浮水晶底座 + Logo -->
+        <div class="podium-pedestal-wrap">
+          <div class="pedestal-halo anim-orbit" aria-hidden="true"></div>
+          <div class="top01-logo-wrap anim-float">
+            <img src={brand.logo} alt={`${brand.name} ${brand.englishName} Logo`} width="72" height="72" />
+          </div>
+          <div class="pedestal-base" aria-hidden="true">
+            <span class="pedestal-tier tier-1"></span>
+            <span class="pedestal-tier tier-2"></span>
+          </div>
+        </div>
+
+        <div>
+          <h3 id="top01-title" class="top01-name">
+            {brand.name} <span>{brand.englishName}</span>
+          </h3>
+          <p class="top01-pos">{brand.positioning}</p>
+        </div>
+      </div>
+
+      <p class="top01-summary">{brand.summary}</p>
+
+      <div class="top01-specs">
+        <div class="spec-box">
+          <span class="spec-label">套餐摘要</span>
+          <strong>{brand.pricingSummary.monthly} · {brand.pricingSummary.annual}</strong>
+        </div>
+        <div class="spec-box">
+          <span class="spec-label">线路类型</span>
+          <strong>{brand.lineType}</strong>
+        </div>
+        <div class="spec-box">
+          <span class="spec-label">流量倍率</span>
+          <strong>{brand.multiplierRule}</strong>
+        </div>
+        <div class="spec-box">
+          <span class="spec-label">客户端支持</span>
+          <strong>{brand.clients.slice(0, 4).join(' / ')}</strong>
+        </div>
+      </div>
+
+      <div class="top01-actions">
+        <a href={brand.registerUrl} target="_blank" rel="noopener noreferrer nofollow" class="btn-magic btn-magic-gold">
+          立即前往边缘节点注册 ↗
+        </a>
+        <a href={`/brands/${brand.slug}/`} class="btn-magic btn-magic-outline">
+          查看完整深度档案 →
+        </a>
+      </div>
+    </div>
+
+    <div class="top01-right">
+      <div class="pros-cons-card">
+        <h4>核心优势</h4>
+        <ul>
+          {brand.advantages.map((adv) => <li>{adv}</li>)}
+        </ul>
+      </div>
+
+      <div class="pros-cons-card pros-cons-card--warn">
+        <h4>已知局限与核验说明</h4>
+        <ul>
+          {brand.limitations.map((lim) => <li>{lim}</li>)}
+        </ul>
+      </div>
+
+      <p class="top01-note">
+        商业披露：边缘节点为魔法机场唯一重点商业主推品牌，TOP 01 展位不等于未经独立测速验证的性能排名。优惠码：<code>{brand.couponCode}</code>
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .top01-podium {
+    padding: clamp(22px, 3.5vw, 36px);
+    position: relative;
+  }
+
+  .podium-shimmer {
+    position: absolute;
+    inset: 0;
+    width: 40%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+    animation: shimmerSweep 7s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .podium-crown-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid rgba(253, 230, 138, 0.22);
+  }
+
+  .podium-crown-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .crown-icon {
+    color: var(--rose-gold);
+    font-size: 1.15rem;
+    text-shadow: 0 0 12px rgba(251, 191, 36, 0.7);
+  }
+
+  .podium-highlight-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .hl-chip {
+    padding: 4px 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #cffafe;
+    background: rgba(34, 211, 238, 0.14);
+    border: 1px solid rgba(34, 211, 238, 0.36);
+  }
+
+  .top01-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.95fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .top01-brand-head {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 18px;
+  }
+
+  .podium-pedestal-wrap {
+    position: relative;
+    width: 102px;
+    height: 108px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .pedestal-halo {
+    position: absolute;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(251, 191, 36, 0.55);
+    pointer-events: none;
+  }
+
+  .top01-logo-wrap {
+    position: relative;
+    z-index: 2;
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
+    padding: 8px;
+    background: rgba(11, 10, 32, 0.9);
+    border: 1.5px solid rgba(253, 230, 138, 0.65);
+    box-shadow: 0 12px 26px rgba(251, 191, 36, 0.22), 0 0 22px rgba(56, 189, 248, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .top01-logo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .pedestal-base {
+    margin-top: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .pedestal-tier {
+    display: block;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(251, 191, 36, 0.2), rgba(253, 230, 138, 0.85), rgba(56, 189, 248, 0.4));
+    box-shadow: 0 0 12px rgba(251, 191, 36, 0.45);
+  }
+
+  .tier-1 {
+    width: 62px;
+    height: 5px;
+  }
+
+  .tier-2 {
+    width: 84px;
+    height: 5px;
+    opacity: 0.7;
+  }
+
+  .top01-name {
+    margin: 0;
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    font-weight: 800;
+    color: var(--crystal-white);
+  }
+
+  .top01-name span {
+    font-size: 0.7em;
+    font-weight: 600;
+    color: var(--rose-gold-soft);
+    margin-left: 6px;
+  }
+
+  .top01-pos {
+    margin: 4px 0 0;
+    font-size: 0.9rem;
+    color: var(--ice-cyan);
+  }
+
+  .top01-summary {
+    margin: 0 0 20px;
+    color: var(--text-secondary);
+    font-size: 0.97rem;
+  }
+
+  .top01-specs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .spec-box {
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(11, 10, 32, 0.72);
+    border: 1px solid rgba(167, 139, 250, 0.24);
+  }
+
+  .spec-label {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .spec-box strong {
+    font-size: 0.92rem;
+    color: var(--text-primary);
+  }
+
+  .top01-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .top01-right {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .pros-cons-card {
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: rgba(11, 10, 32, 0.68);
+    border: 1px solid rgba(34, 211, 238, 0.28);
+  }
+
+  .pros-cons-card--warn {
+    border-color: rgba(251, 191, 36, 0.34);
+  }
+
+  .pros-cons-card h4 {
+    margin: 0 0 8px;
+    font-size: 0.95rem;
+    color: var(--lavender-mist);
+  }
+
+  .pros-cons-card ul {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--text-secondary);
+    font-size: 0.89rem;
+  }
+
+  .pros-cons-card li {
+    margin-bottom: 5px;
+  }
+
+  .top01-note {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .top01-note code {
+    color: var(--rose-gold-soft);
+    background: rgba(251, 191, 36, 0.16);
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+
+  @media (max-width: 960px) {
+    .top01-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .top01-specs {
+      grid-template-columns: 1fr;
+    }
+    .top01-brand-head {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

@@ -1,0 +1,77 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { BRANDS } from '@/data/brands';
+import { buildBreadcrumbSchema } from '@/data/seo';
+---
+<BaseLayout
+  title="机场流量倍率知识中心：1.0x 与高倍率成本换算｜魔法机场"
+  description="解析机场流量倍率是什么意思、如何计算真实单 GB 成本，并汇总 12 家机场品牌公开资料中的倍率规则与核验状态。"
+  canonicalPath="/knowledge/traffic-multiplier/"
+  schemas={[
+    buildBreadcrumbSchema([
+      { name: '首页', url: '/' },
+      { name: '机场科普', url: '/knowledge/' },
+      { name: '流量倍率知识', url: '/knowledge/traffic-multiplier/' },
+    ]),
+  ]}
+>
+  <section class="section-block">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><a href="/knowledge/">机场科普</a><span>/</span><span>流量倍率知识</span>
+      </nav>
+
+      <div class="magic-glass" style="padding:26px;margin-bottom:24px;">
+        <span class="section-eyebrow">TRAFFIC MULTIPLIER CENTER</span>
+        <h1 class="section-title">机场流量倍率知识中心</h1>
+        <p class="section-desc">
+          实际有效流量 = 套餐账面配额 ÷ 常用节点倍率。对比机场推荐套餐时，必须将节点倍率折算进实际成本。
+        </p>
+
+        <div class="formula-box">
+          <strong>核心换算示例：</strong>
+          <span>若套餐为 100GB/月、月付 ¥18：全线 <code>1.0x</code> 倍率下有效流量为 100GB（¥0.18/GB）；若常用节点为 <code>2.0x</code> 倍率，有效流量仅 50GB（等效 ¥0.36/GB）。</span>
+        </div>
+      </div>
+
+      <h2 class="section-title" style="font-size:1.4rem;margin-bottom:14px;">12 家机场倍率规则核验对照</h2>
+      <div class="magic-table-wrap" style="margin-bottom:24px;">
+        <table class="magic-table">
+          <thead>
+            <tr><th>TOP</th><th>品牌</th><th>流量配额</th><th>倍率规则</th><th>核验状态</th></tr>
+          </thead>
+          <tbody>
+            {BRANDS.map((b) => (
+              <tr>
+                <td>{String(b.rank).padStart(2, '0')}</td>
+                <td><a href={`/brands/${b.slug}/`}><strong>{b.name}</strong></a></td>
+                <td>{b.trafficQuota}</td>
+                <td>{b.multiplierRule}</td>
+                <td>{b.verificationStatus}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="magic-glass" style="padding:20px;">
+        <h3 style="margin:0 0 10px;">倍率专题深度长文</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;">
+          <a href="/guides/traffic-multiplier-explained/" class="btn-magic btn-magic-outline">机场倍率是什么意思 →</a>
+          <a href="/guides/airport-multiplier-in-recommendations/" class="btn-magic btn-magic-outline">机场推荐中的流量倍率解析 →</a>
+          <a href="/guides/how-airport-traffic-works/" class="btn-magic btn-magic-outline">机场流量怎么计算 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .formula-box {
+    margin-top: 16px; padding: 14px 18px; border-radius: 12px;
+    background: rgba(9, 13, 36, 0.78); border: 1px solid rgba(56, 189, 248, 0.35);
+    font-size: 0.92rem; color: var(--text-secondary);
+  }
+  .formula-box strong { color: var(--ice-cyan); margin-right: 6px; }
+  .formula-box code { color: var(--rose-gold-soft); background: rgba(245, 158, 11, 0.16); padding: 2px 6px; border-radius: 5px; }
+</style>

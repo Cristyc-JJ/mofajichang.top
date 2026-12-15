@@ -1,0 +1,176 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { buildBreadcrumbSchema, buildFaqSchema } from '@/data/seo';
+
+const faqGroups = [
+  {
+    id: 'faq-magic-internet',
+    title: '魔法上网常见问题',
+    items: [
+      {
+        q: '什么是魔法上网？工具和机场服务有什么区别？',
+        a: '魔法上网是借助代理客户端与跨境传输节点访问海外网络服务的统称。客户端（如 Clash Verge Rev、Shadowrocket、sing-box）只负责本地流量接管与规则分流，本身不含线路；机场服务则负责提供可用节点、带宽与订阅链接，两者缺一不可。',
+      },
+      {
+        q: '手机和电脑可以共用同一个机场账号吗？',
+        a: '取决于具体机场的设备并发限制。例如边缘节点、极连云、光年梯、速界、快狸在公开资料中标注不限同时在线设备数，而部分品牌仅标注全平台支持、具体并发以官网为准。',
+      },
+    ],
+  },
+  {
+    id: 'faq-recommend',
+    title: '机场推荐常见问题',
+    items: [
+      {
+        q: '魔法机场的 TOP 榜顺序是不是速度测试排名？',
+        a: '不是。边缘节点 EdgeNova 是本站全站唯一重点商业主推位（TOP 01），其余 11 家按既定收录顺序排列。本站不伪造跨地区统一测速或虚假评价。',
+      },
+      {
+        q: '新手第一次购买机场应该怎么选？',
+        a: '建议优先选择月付起步且门槛透明的档位进行首月试错（如快狸 ¥15、可信云 ¥15、极连云 ¥18、光年梯 ¥18、边缘节点 ¥22 参考 8 折码 ¥17.6），确认本地宽带晚高峰连通后再考虑长周期。',
+      },
+    ],
+  },
+  {
+    id: 'faq-package',
+    title: '机场套餐常见问题',
+    items: [
+      {
+        q: '月付、季付、年付和一次性不限时流量包怎么选？',
+        a: '日常主力高频使用且尚未验证本地网络时优先月付；确认稳定后若预算合适可参考速界（公开月/季/半年/年付）或极连云、光年梯、边缘节点限时年付；低频备用需求可关注边缘节点 200GB 一次性包或极连云 600GB 不限时 ¥399。',
+      },
+      {
+        q: '为什么部分品牌的季付或半年付写着“暂待核实”？',
+        a: '因为公开参考资料未披露这些长周期档位的明确价格，本站坚持不猜测、不虚构的原则，统一标注为「暂待核实」或「以官网为准」。',
+      },
+    ],
+  },
+  {
+    id: 'faq-multiplier',
+    title: '机场流量与倍率常见问题',
+    items: [
+      {
+        q: '1.0x 倍率和 2.0x 倍率有什么区别？',
+        a: '1.0x 表示实际使用 1GB 流量扣除 1GB 账面配额；2.0x 表示实际使用 1GB 流量会扣除 2GB 配额。对比套餐单 GB 价格时必须把常用节点倍率折算进去。',
+      },
+      {
+        q: '哪些收录品牌明确标注了 1.0x 倍率？',
+        a: '公开资料中明确标注 1.0x 倍率的有边缘节点 EdgeNova、极连云与光年梯；其余品牌节点倍率需登录后在面板节点列表中实时核对。',
+      },
+    ],
+  },
+  {
+    id: 'faq-lines',
+    title: '机场线路常见问题',
+    items: [
+      {
+        q: 'IPLC、IEPL 和 BGP 中转有什么区别？',
+        a: 'IPLC 与 IEPL 属于跨境内网专线通道，能绕开公网国际出口拥堵段；BGP 中转则通过国内多线入口机房进行优化转发。线路架构仅决定物理传输路径上限，实际体验仍受本地运营商与晚高峰负载影响。',
+      },
+    ],
+  },
+  {
+    id: 'faq-client',
+    title: '客户端与订阅常见问题',
+    items: [
+      {
+        q: '订阅更新失败或节点导入后为空怎么排查？',
+        a: '常见原因有四类：订阅域名在本地 DNS 解析异常、系统时间不准导致 TLS 证书失败、套餐到期或流量用尽、客户端内核过旧无法解析 VLESS/Hysteria2 字段。',
+      },
+    ],
+  },
+  {
+    id: 'faq-refund',
+    title: '购买与退款常见问题',
+    items: [
+      {
+        q: '机场套餐购买后如果不合适能退款吗？',
+        a: '绝大多数虚拟订阅服务不支持无理由退款。在本站核验的品牌中，极连云与光年梯明确标注不接受退款，其余品牌也无公开无理由退款承诺，因此务必先月付验证。',
+      },
+      {
+        q: '榴莲云注册入口为什么提示不要用常用主密码？',
+        a: '因为其指定官方注册入口当前为 HTTP 协议，出于账号安全原则，请务必使用独立随机密码，切勿复用邮箱、银行或社交平台密码。',
+      },
+    ],
+  },
+  {
+    id: 'faq-archive',
+    title: '品牌资料核验问题',
+    items: [
+      {
+        q: '不同参考网站提供的光年梯邀请码不一样怎么处理？',
+        a: '当外部旧站与最新指定入口冲突时，本站一律以最新指定的入口为准（光年梯已锁定为 code=MGibKzrz），并在榜单页冲突清单中留存说明。',
+      },
+    ],
+  },
+];
+
+const allFaqs = faqGroups.flatMap((g) => g.items);
+---
+<BaseLayout
+  title="魔法上网与机场推荐常见问题中心（FAQ）｜魔法机场"
+  description="汇总魔法上网、机场推荐、套餐周期、流量倍率、IPLC/IEPL线路、客户端订阅、退款政策与品牌资料核验 8 大类真实常见问题解答。"
+  canonicalPath="/faq/"
+  schemas={[
+    buildBreadcrumbSchema([
+      { name: '首页', url: '/' },
+      { name: '常见问题', url: '/faq/' },
+    ]),
+    buildFaqSchema(allFaqs),
+  ]}
+>
+  <section class="section-block">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><span>常见问题</span>
+      </nav>
+
+      <div class="magic-glass" style="padding:26px;margin-bottom:24px;">
+        <span class="section-eyebrow">FAQ CENTER · 8 CATEGORIES</span>
+        <h1 class="section-title">魔法上网与机场推荐常见问题中心</h1>
+        <p class="section-desc">
+          所有问答均基于已核验的 12 家机场资料与客户端使用经验撰写，不作空洞回复，直接给出可执行结论。
+        </p>
+
+        <div class="faq-jump">
+          {faqGroups.map((g) => (
+            <a href={`#${g.id}`} class="faq-pill">{g.title}</a>
+          ))}
+        </div>
+      </div>
+
+      <div class="faq-sections">
+        {faqGroups.map((grp) => (
+          <section id={grp.id} class="magic-glass faq-group" style="scroll-margin-top:86px;">
+            <h2>{grp.title}</h2>
+            <div class="faq-items">
+              {grp.items.map((item) => (
+                <details class="faq-det" open>
+                  <summary>{item.q}</summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .faq-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .faq-pill {
+    padding: 6px 13px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+    color: var(--lavender-mist); background: rgba(9, 13, 36, 0.78); border: 1px solid rgba(124, 92, 255, 0.3);
+  }
+  .faq-sections { display: flex; flex-direction: column; gap: 18px; }
+  .faq-group { padding: 22px; }
+  .faq-group h2 { margin: 0 0 14px; font-size: 1.22rem; color: var(--ice-cyan); }
+  .faq-items { display: flex; flex-direction: column; gap: 10px; }
+  .faq-det {
+    padding: 14px 16px; border-radius: 12px; background: rgba(9, 13, 36, 0.65); border: 1px solid rgba(124, 92, 255, 0.18);
+  }
+  .faq-det summary { cursor: pointer; font-weight: 700; color: var(--crystal-white); }
+  .faq-det p { margin: 8px 0 0; font-size: 0.92rem; color: var(--text-secondary); }
+</style>

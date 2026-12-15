@@ -1,0 +1,99 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { BRANDS } from '@/data/brands';
+import { buildBreadcrumbSchema } from '@/data/seo';
+---
+<BaseLayout
+  title="12 家机场深度评测中心：基于核实资料的架构与风险拆解｜魔法机场"
+  description="魔法机场深度评测中心：汇总边缘节点、极连云、光年梯等 12 家机场的万字深度评测档案，严格依据可核实资料撰写，不虚构亲测速度或虚假评分。"
+  canonicalPath="/reviews/"
+  schemas={[
+    buildBreadcrumbSchema([
+      { name: '首页', url: '/' },
+      { name: '机场深度评测', url: '/reviews/' },
+    ]),
+  ]}
+>
+  <section class="section-block">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><span>机场深度评测</span>
+      </nav>
+
+      <div class="magic-glass" style="padding:26px;margin-bottom:22px;">
+        <span class="section-eyebrow">BRAND DEEP REVIEWS · 12 ARCHIVES</span>
+        <h1 class="section-title">12 家机场深度评测中心</h1>
+        <p class="section-desc">
+          所有评测严格基于品牌公开资料、注册入口参数与技术架构核验撰写。未开展跨地区独立实测前，绝不伪造延迟毫秒数或亲测体验。
+        </p>
+      </div>
+
+      <div class="reviews-stack">
+        {BRANDS.map((b) => (
+          <article class:list={['review-item magic-glass magic-glass-hover', { 'top01-podium': b.isPrimaryFeatured }]}>
+            <div class="ri-head">
+              <div class="ri-brand">
+                <img src={b.logo} alt={`${b.name} Logo`} width="52" height="52" loading="lazy" />
+                <div>
+                  <div class="ri-tags">
+                    <span class:list={['badge', b.isPrimaryFeatured ? 'badge-gold' : 'badge-purple']}>
+                      TOP {String(b.rank).padStart(2, '0')}{b.isPrimaryFeatured ? ' · 唯一重点主推' : ''}
+                    </span>
+                    <span class="badge badge-cyan">{b.verificationStatus}（{b.verificationDate}）</span>
+                  </div>
+                  <h2><a href={`/brands/${b.slug}/#deep-review`}>{b.name}（{b.englishName}）深度评测</a></h2>
+                </div>
+              </div>
+              <a href={`/brands/${b.slug}/#deep-review`} class="btn-magic btn-magic-primary" style="min-height:40px;padding:8px 16px;">
+                阅读万字深度评测 →
+              </a>
+            </div>
+
+            <div class="ri-cols">
+              <div>
+                <strong>核心定位与优势</strong>
+                <ul>
+                  {b.advantages.map((a) => <li>{a}</li>)}
+                </ul>
+              </div>
+              <div>
+                <strong>局限与购买提示</strong>
+                <ul>
+                  {b.limitations.map((l) => <li>{l}</li>)}
+                </ul>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .reviews-stack { display: flex; flex-direction: column; gap: 16px; }
+  .review-item { padding: 22px; }
+  .ri-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(124, 92, 255, 0.18);
+  }
+  .ri-brand { display: flex; align-items: center; gap: 14px; }
+  .ri-brand img {
+    width: 52px; height: 52px; border-radius: 12px; padding: 5px;
+    background: rgba(9, 13, 36, 0.85); border: 1px solid rgba(124, 92, 255, 0.3); object-fit: contain;
+  }
+  .ri-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+  .ri-brand h2 { margin: 0; font-size: 1.18rem; }
+  .ri-brand h2 a { color: var(--crystal-white); }
+  .ri-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; font-size: 0.9rem; }
+  .ri-cols strong { display: block; margin-bottom: 6px; color: var(--lavender-mist); }
+  .ri-cols ul { margin: 0; padding-left: 18px; color: var(--text-secondary); }
+  .ri-cols li { margin-bottom: 4px; }
+  @media (max-width: 760px) { .ri-cols { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,165 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { PRIMARY_BRAND } from '@/data/brands';
+import { buildBreadcrumbSchema } from '@/data/seo';
+
+const articles = (await getCollection('guides')).filter((g) => g.data.category === '魔法上网');
+---
+<BaseLayout
+  title="魔法上网知识中心：含义、工具与入门指南｜魔法机场"
+  description="系统梳理魔法上网是什么意思、代理工具与机场服务的边界、常见误区与入门路径，帮助新手快速建立清晰的跨境网络认知。"
+  canonicalPath="/magic-internet/"
+  schemas={[
+    buildBreadcrumbSchema([
+      { name: '首页', url: '/' },
+      { name: '魔法上网', url: '/magic-internet/' },
+    ]),
+  ]}
+>
+  <section class="section-block">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><span>魔法上网</span>
+      </nav>
+
+      <div class="topic-hero magic-glass">
+        <div>
+          <span class="section-eyebrow">MAGIC INTERNET KNOWLEDGE CENTER</span>
+          <h1 class="section-title">魔法上网知识中心</h1>
+          <p class="section-desc">
+            「魔法上网」通常指借助代理客户端与加密传输节点访问跨区网络服务的统称。本专题拆解概念本身、客户端工具与机场服务的分工边界，以及新手入门前的核心核对步骤。
+          </p>
+        </div>
+        <div class="topic-side-box">
+          <strong>推荐阅读路径</strong>
+          <ol>
+            <li><a href="/guides/what-is-magic-internet/">01. 什么是魔法上网</a></li>
+            <li><a href="/guides/magic-tools-vs-services/">02. 工具与服务的区别</a></li>
+            <li><a href="/guides/magic-internet-and-airports/">03. 魔法上网与机场的关系</a></li>
+            <li><a href="/guides/magic-internet-beginner-guide/">04. 入门完整指南</a></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="magic-table-wrap" style="margin:24px 0;">
+        <table class="magic-table">
+          <thead>
+            <tr>
+              <th>层级</th>
+              <th>常见称呼</th>
+              <th>核心职责</th>
+              <th>对应延伸入口</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>客户端层</strong></td>
+              <td>Clash Verge Rev / Shadowrocket / sing-box</td>
+              <td>在本地设备接管流量、解析订阅链接并执行分流规则</td>
+              <td><a href="/guides/">使用教程中心 →</a></td>
+            </tr>
+            <tr>
+              <td><strong>服务提供层</strong></td>
+              <td>机场（如边缘节点 EdgeNova 等 12 家品牌）</td>
+              <td>提供跨境中转/专线节点、流量配额与协议接入凭据</td>
+              <td><a href="/ranking/">TOP 排行榜 →</a></td>
+            </tr>
+            <tr>
+              <td><strong>信息聚合层</strong></td>
+              <td>魔法导航 / 机场推荐榜（mofajichang.top）</td>
+              <td>整理套餐价格、倍率规则、协议支持与官方入口核验</td>
+              <td><a href="/magic-navigation/">魔法导航专题 →</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title" style="font-size:1.45rem;margin-bottom:16px;">魔法上网专题深度长文（{articles.length} 篇）</h2>
+      <div class="topic-list">
+        {articles.map((art, i) => (
+          <a href={`/guides/${art.id}/`} class="topic-row magic-glass magic-glass-hover">
+            <span class="tr-num">{String(i + 1).padStart(2, '0')}</span>
+            <div class="tr-body">
+              <h3>{art.data.title}</h3>
+              <p>{art.data.description}</p>
+            </div>
+            <span class="tr-cta">阅读长文 →</span>
+          </a>
+        ))}
+      </div>
+
+      <div class="disclosure-banner" style="margin-top:26px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+        <span>需要直接对比已核验的机场套餐？可前往 <a href="/recommend/">机场推荐决策中心</a> 或查看主推品牌 <a href={`/brands/${PRIMARY_BRAND.slug}/`}>{PRIMARY_BRAND.name}</a>。</span>
+        <a href="/faq/#faq-magic-internet" class="btn-magic btn-magic-outline" style="min-height:38px;padding:7px 14px;">查看魔法上网 FAQ</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .topic-hero {
+    padding: clamp(22px, 3vw, 32px);
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 24px;
+    align-items: center;
+  }
+  .topic-side-box {
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: rgba(9, 13, 36, 0.72);
+    border: 1px solid rgba(124, 92, 255, 0.25);
+  }
+  .topic-side-box strong {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--ice-cyan);
+    font-size: 0.92rem;
+  }
+  .topic-side-box ol {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.88rem;
+  }
+  .topic-side-box li {
+    margin-bottom: 6px;
+  }
+  .topic-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .topic-row {
+    padding: 18px 20px;
+    display: grid;
+    grid-template-columns: 52px 1fr auto;
+    gap: 16px;
+    align-items: center;
+  }
+  .tr-num {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--ice-cyan);
+  }
+  .tr-body h3 {
+    margin: 0 0 4px;
+    font-size: 1.06rem;
+    color: var(--crystal-white);
+  }
+  .tr-body p {
+    margin: 0;
+    font-size: 0.89rem;
+    color: var(--text-secondary);
+  }
+  .tr-cta {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--lavender-dream);
+    white-space: nowrap;
+  }
+  @media (max-width: 860px) {
+    .topic-hero { grid-template-columns: 1fr; }
+    .topic-row { grid-template-columns: 1fr; gap: 8px; }
+  }
+</style>

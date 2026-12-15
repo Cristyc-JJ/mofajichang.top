@@ -1,0 +1,79 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { buildBreadcrumbSchema } from '@/data/seo';
+
+const articles = (await getCollection('guides')).filter((g) => g.data.category === '机场科普');
+---
+<BaseLayout
+  title="机场科普知识中心：线路、倍率、协议与购买常识｜魔法机场"
+  description="系统介绍机场是什么、IPLC/IEPL/BGP 线路差异、流量倍率计算公式、套餐周期、节点地区与购买前核对事项。"
+  canonicalPath="/knowledge/"
+  schemas={[
+    buildBreadcrumbSchema([
+      { name: '首页', url: '/' },
+      { name: '机场科普', url: '/knowledge/' },
+    ]),
+  ]}
+>
+  <section class="section-block">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><span>机场科普</span>
+      </nav>
+
+      <div class="magic-glass" style="padding:26px;margin-bottom:24px;">
+        <span class="section-eyebrow">AIRPORT SCIENCE CENTER</span>
+        <h1 class="section-title">机场科普知识中心</h1>
+        <p class="section-desc">
+          面向新手与进阶用户的机场技术科普库，将「线路」「倍率」「协议与套餐」拆分为独立专题，避免被模糊宣传术语误导。
+        </p>
+
+        <div class="pillar-grid">
+          <a href="/knowledge/lines/" class="pillar-box magic-glass-hover">
+            <span class="badge badge-cyan">子专题 01</span>
+            <h3>机场线路知识中心</h3>
+            <p>IPLC 专线、IEPL 专线与 BGP 三网中转的结构差异与 12 家品牌分布。</p>
+          </a>
+          <a href="/knowledge/traffic-multiplier/" class="pillar-box magic-glass-hover">
+            <span class="badge badge-gold">子专题 02</span>
+            <h3>机场倍率知识中心</h3>
+            <p>1.0x 与高倍率节点的真实单 GB 成本计算公式与倍率核查表。</p>
+          </a>
+          <a href="/guides/pre-purchase-checklist/" class="pillar-box magic-glass-hover">
+            <span class="badge badge-purple">子专题 03</span>
+            <h3>购买前核对清单</h3>
+            <p>入口协议安全、设备并发、退款政策与客户端内核兼容 6 项核查。</p>
+          </a>
+        </div>
+      </div>
+
+      <h2 class="section-title" style="font-size:1.45rem;margin-bottom:16px;">机场科普万字长文列表（{articles.length} 篇）</h2>
+      <div class="kn-list">
+        {articles.map((art) => (
+          <a href={`/guides/${art.id}/`} class="magic-glass magic-glass-hover kn-row">
+            <h3>{art.data.title}</h3>
+            <p>{art.data.description}</p>
+            <span>阅读长文 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .pillar-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+  .pillar-box {
+    padding: 16px; border-radius: 14px; background: rgba(9, 13, 36, 0.72); border: 1px solid rgba(124, 92, 255, 0.25);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .pillar-box h3 { margin: 4px 0 0; font-size: 1.02rem; color: var(--crystal-white); }
+  .pillar-box p { margin: 0; font-size: 0.86rem; color: var(--text-secondary); }
+  .kn-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .kn-row { padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+  .kn-row h3 { margin: 0; font-size: 1.06rem; color: var(--crystal-white); }
+  .kn-row p { margin: 0; font-size: 0.89rem; color: var(--text-secondary); }
+  .kn-row span { margin-top: auto; font-size: 0.85rem; font-weight: 700; color: var(--ice-cyan); }
+  @media (max-width: 860px) { .pillar-grid, .kn-list { grid-template-columns: 1fr; } }
+</style>

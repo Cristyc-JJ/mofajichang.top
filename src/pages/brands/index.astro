@@ -1,0 +1,269 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { BRANDS } from '@/data/brands';
+import { buildBrandItemListSchema, buildBreadcrumbSchema } from '@/data/seo';
+---
+<BaseLayout
+  title="12 家机场品牌数据库｜魔法机场 mofajichang.top"
+  description="魔法机场收录 12 家机场品牌完整档案数据库，支持按名称搜索与 IPLC / IEPL / BGP 线路筛选，直达每家品牌独立档案与官方注册入口。"
+  canonicalPath="/brands/"
+  schemas={[
+    buildBreadcrumbSchema([
+      { name: '首页', url: '/' },
+      { name: '品牌数据库', url: '/brands/' },
+    ]),
+    buildBrandItemListSchema(),
+  ]}
+>
+  <section class="section-block">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span>/</span>
+        <span>品牌数据库</span>
+      </nav>
+
+      <div class="magic-glass" style="padding:26px;margin-bottom:22px;">
+        <span class="section-eyebrow">12 BRAND ARCHIVES</span>
+        <h1 class="section-title" style="font-size:clamp(1.7rem,3vw,2.4rem);">12 家机场品牌数据库</h1>
+        <p class="section-desc">
+          所有品牌均来自统一数据源（src/data/brands.ts），确保首页、TOP 榜单、套餐对比与详情档案完全一致。
+        </p>
+
+        <div class="db-toolbar">
+          <input
+            type="search"
+            id="brands-page-search"
+            class="db-input"
+            placeholder="输入品牌名、英文名、优惠码或协议（如：边缘节点、Hysteria2、1x）..."
+            aria-label="搜索 12 家机场品牌"
+          />
+          <div class="db-filters" role="group" aria-label="线路筛选">
+            <button type="button" class="f-btn is-active" data-filter="all">全部 12 家</button>
+            <button type="button" class="f-btn" data-filter="IPLC">IPLC 专线</button>
+            <button type="button" class="f-btn" data-filter="IEPL">IEPL 专线</button>
+            <button type="button" class="f-btn" data-filter="BGP+专线">BGP + 专线</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="brands-grid" id="brands-page-grid">
+        {BRANDS.map((b) => (
+          <article
+            class:list={['brand-card magic-glass magic-glass-hover', { 'brand-card--featured': b.isPrimaryFeatured }]}
+            data-card
+            data-cat={b.lineCategory}
+            data-q={`${b.name} ${b.englishName} ${b.lineType} ${b.protocols.join(' ')} ${b.couponCode || ''} ${b.summary}`.toLowerCase()}
+          >
+            <div class="bc-head">
+              <div class="bc-logo">
+                <img src={b.logo} alt={`${b.name} Logo`} width="52" height="52" loading="lazy" />
+              </div>
+              <div>
+                <div class="bc-badges">
+                  <span class:list={['badge', b.isPrimaryFeatured ? 'badge-gold' : 'badge-purple']}>
+                    TOP {String(b.rank).padStart(2, '0')}{b.isPrimaryFeatured ? ' · 唯一主推' : ''}
+                  </span>
+                  <span class="badge badge-cyan">{b.verificationStatus}</span>
+                </div>
+                <h2>
+                  <a href={`/brands/${b.slug}/`}>{b.name}</a>
+                  <span>{b.englishName}</span>
+                </h2>
+              </div>
+            </div>
+
+            <p class="bc-summary">{b.summary}</p>
+
+            <dl class="bc-dl">
+              <div><dt>月付起步</dt><dd>{b.pricingSummary.monthly}</dd></div>
+              <div><dt>线路架构</dt><dd>{b.lineType}</dd></div>
+              <div><dt>流量倍率</dt><dd>{b.multiplierRule}</dd></div>
+              <div><dt>支持协议</dt><dd>{b.protocols.join(' / ')}</dd></div>
+            </dl>
+
+            <div class="bc-actions">
+              <a href={`/brands/${b.slug}/`} class="btn-magic btn-magic-outline">完整深度档案 →</a>
+              <a href={b.registerUrl} target="_blank" rel="noopener noreferrer nofollow" class:list={['btn-magic', b.isPrimaryFeatured ? 'btn-magic-gold' : 'btn-magic-primary']}>
+                官方注册 ↗
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const input = document.getElementById('brands-page-search');
+      const btns = Array.from(document.querySelectorAll('[data-filter]'));
+      const cards = Array.from(document.querySelectorAll('[data-card]'));
+      let cat = 'all';
+
+      const params = new URLSearchParams(window.location.search);
+      const initialQ = params.get('q');
+      if (initialQ && input) input.value = initialQ;
+
+      function run() {
+        const q = (input?.value || '').trim().toLowerCase();
+        cards.forEach((c) => {
+          const okCat = cat === 'all' || c.getAttribute('data-cat') === cat;
+          const okQ = !q || (c.getAttribute('data-q') || '').includes(q);
+          c.style.display = okCat && okQ ? '' : 'none';
+        });
+      }
+
+      input?.addEventListener('input', run);
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          cat = btn.getAttribute('data-filter') || 'all';
+          btns.forEach((b) => b.classList.toggle('is-active', b === btn));
+          run();
+        });
+      });
+      run();
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .db-toolbar {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+  .db-input {
+    flex: 1 1 280px;
+    height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(168, 85, 247, 0.35);
+    background: rgba(11, 6, 26, 0.85);
+    color: var(--text-primary);
+    font-size: 0.94rem;
+  }
+  .db-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .f-btn {
+    padding: 9px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(168, 85, 247, 0.3);
+    background: rgba(14, 7, 34, 0.75);
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.86rem;
+    cursor: pointer;
+  }
+  .f-btn.is-active {
+    color: #fff;
+    background: rgba(124, 58, 237, 0.48);
+    border-color: rgba(192, 132, 252, 0.8);
+  }
+  .brands-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .brand-card {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .brand-card--featured {
+    border-color: rgba(252, 211, 77, 0.45);
+  }
+  .bc-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .bc-logo {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    padding: 6px;
+    background: rgba(11, 6, 26, 0.85);
+    border: 1px solid rgba(168, 85, 247, 0.32);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .bc-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .bc-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .bc-head h2 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+  .bc-head h2 a {
+    color: var(--crystal-white);
+  }
+  .bc-head h2 span {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-left: 6px;
+    font-weight: 500;
+  }
+  .bc-summary {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+  }
+  .bc-dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .bc-dl div {
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: rgba(11, 6, 26, 0.65);
+    border: 1px solid rgba(168, 85, 247, 0.16);
+  }
+  .bc-dl dt {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .bc-dl dd {
+    margin: 2px 0 0;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  .bc-actions {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .bc-actions .btn-magic {
+    flex: 1 1 150px;
+  }
+  @media (max-width: 840px) {
+    .brands-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 480px) {
+    .bc-dl {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

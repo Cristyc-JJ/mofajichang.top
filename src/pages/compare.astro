@@ -1,0 +1,80 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import QuickCompareTool from '@/components/pricing/QuickCompareTool.astro';
+import { COMPARISON_ROWS } from '@/data/packages';
+import { buildBreadcrumbSchema } from '@/data/seo';
+---
+<BaseLayout
+  title="12 家机场套餐价格与线路横向对比｜魔法机场 mofajichang.top"
+  description="支持选择 2–5 家机场并排比较月付、季付、半年付、年付、一次性套餐、流量配额、倍率、线路类型与优惠信息，并附 12 家机场全量总览表。"
+  canonicalPath="/compare/"
+  schemas={[
+    buildBreadcrumbSchema([
+      { name: '首页', url: '/' },
+      { name: '套餐对比', url: '/compare/' },
+    ]),
+  ]}
+>
+  <section class="section-block">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span>/</span>
+        <span>套餐对比</span>
+      </nav>
+
+      <div class="magic-glass" style="padding:26px;margin-bottom:24px;">
+        <span class="section-eyebrow">PACKAGE MATRIX</span>
+        <h1 class="section-title" style="font-size:clamp(1.7rem,3vw,2.4rem);">机场套餐与线路横向对比</h1>
+        <p class="section-desc">
+          所有数据直接读取自统一品牌数据库，缺项字段均标注「暂待核实」或「以官网为准」。先使用下方交互对比工具勾选 2–5 家品牌，也可查阅 12 家全量总览表。
+        </p>
+      </div>
+
+      <div id="interactive-compare" style="scroll-margin-top:86px;">
+        <QuickCompareTool />
+      </div>
+
+      <div id="full-matrix" style="margin-top:34px;scroll-margin-top:86px;">
+        <h2 class="section-title" style="font-size:1.5rem;margin-bottom:14px;">12 家机场全量参数总览表</h2>
+        <div class="magic-table-wrap">
+          <table class="magic-table">
+            <thead>
+              <tr>
+                <th>TOP</th>
+                <th>品牌</th>
+                <th>月付起步</th>
+                <th>年付 / 一次性</th>
+                <th>流量配额</th>
+                <th>倍率规则</th>
+                <th>线路类型</th>
+                <th>支持协议</th>
+                <th>官方入口</th>
+              </tr>
+            </thead>
+            <tbody>
+              {COMPARISON_ROWS.map((row) => (
+                <tr>
+                  <td><strong>{String(row.rank).padStart(2, '0')}</strong></td>
+                  <td>
+                    <a href={`/brands/${row.slug}/`}><strong>{row.name}</strong></a>
+                    {row.isPrimaryFeatured && <span class="badge badge-gold" style="margin-left:6px;">主推</span>}
+                  </td>
+                  <td>{row.monthly}</td>
+                  <td>{row.annual} / {row.onetime}</td>
+                  <td>{row.trafficQuota}</td>
+                  <td>{row.multiplierRule}</td>
+                  <td>{row.lineType}</td>
+                  <td>{row.protocols}</td>
+                  <td>
+                    <a href={row.registerUrl} target="_blank" rel="noopener noreferrer nofollow">注册 ↗</a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

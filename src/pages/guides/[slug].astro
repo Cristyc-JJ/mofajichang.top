@@ -1,0 +1,264 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { PRIMARY_BRAND } from '@/data/brands';
+import { buildArticleSchema, buildBreadcrumbSchema, buildFaqSchema } from '@/data/seo';
+
+export async function getStaticPaths() {
+  const allGuides = await getCollection('guides');
+  return allGuides.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry, allGuides },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'guides'>;
+  allGuides: CollectionEntry<'guides'>[];
+}
+
+const { entry, allGuides } = Astro.props;
+const { Content } = await render(entry);
+const { title, description, category, updatedAt, readingTime, faqs } = entry.data;
+const sameCat = allGuides.filter((g) => g.id !== entry.id && g.data.category === category).slice(0, 5);
+const otherCat = allGuides.filter((g) => g.id !== entry.id && g.data.category !== category).slice(0, 4);
+const related = [...sameCat, ...otherCat].slice(0, 6);
+---
+<BaseLayout
+  title={`${title}｜魔法机场`}
+  description={description}
+  canonicalPath={`/guides/${entry.id}/`}
+  ogType="article"
+  schemas={[
+    buildBreadcrumbSchema([
+      { name: '首页', url: '/' },
+      { name: '指南矩阵', url: '/guides/' },
+      { name: title, url: `/guides/${entry.id}/` },
+    ]),
+    buildArticleSchema({
+      title,
+      description,
+      url: `/guides/${entry.id}/`,
+      datePublished: updatedAt,
+      dateModified: updatedAt,
+    }),
+    ...(faqs.length > 0 ? [buildFaqSchema(faqs)] : []),
+  ]}
+>
+  <article class="section-block">
+    <div class="container article-layout">
+      <div>
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          <a href="/">首页</a>
+          <span>/</span>
+          <a href="/guides/">指南矩阵</a>
+          <span>/</span>
+          <span>{category}</span>
+        </nav>
+
+        <header class="magic-glass article-head">
+          <div class="ah-meta">
+            <span class="badge badge-purple">{category}</span>
+            <span>更新日期：{updatedAt}</span>
+            <span>预计阅读：{readingTime}</span>
+          </div>
+          <h1>{title}</h1>
+          <p>{description}</p>
+        </header>
+
+        <div class="magic-glass article-prose">
+          <Content />
+        </div>
+
+        {faqs.length > 0 && (
+          <section class="magic-glass article-sec" style="margin-top:20px;">
+            <h2>常见问题解答（FAQ）</h2>
+            <div class="faq-stack">
+              {faqs.map((f) => (
+                <div class="faq-box">
+                  <h3>{f.q}</h3>
+                  <p>{f.a}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+
+      <aside class="article-aside" data-pagefind-ignore>
+        <div class="magic-glass top01-podium aside-card">
+          <span class="badge badge-gold">TOP 01 · 全站唯一主推</span>
+          <h3>{PRIMARY_BRAND.name} {PRIMARY_BRAND.englishName}</h3>
+          <p>{PRIMARY_BRAND.positioning}</p>
+          <a href={PRIMARY_BRAND.registerUrl} target="_blank" rel="noopener noreferrer nofollow" class="btn-magic btn-magic-gold" style="width:100%;margin-bottom:8px;">
+            官方注册入口 ↗
+          </a>
+          <a href={`/brands/${PRIMARY_BRAND.slug}/`} class="btn-magic btn-magic-outline" style="width:100%;">
+            查看深度档案
+          </a>
+        </div>
+
+        <div class="magic-glass aside-card">
+          <h3>相关专题阅读</h3>
+          <ul class="aside-links">
+            {related.map((r) => (
+              <li><a href={`/guides/${r.id}/`}>{r.data.title}</a></li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .article-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 24px;
+    align-items: start;
+  }
+  .article-head {
+    padding: clamp(20px, 3vw, 32px);
+    margin-bottom: 20px;
+  }
+  .ah-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+  .article-head h1 {
+    margin: 0 0 12px;
+    font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+    line-height: 1.3;
+    color: var(--crystal-white);
+  }
+  .article-head p {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+  .article-prose {
+    padding: clamp(22px, 3.2vw, 36px);
+    color: var(--text-secondary);
+    font-size: 0.98rem;
+    line-height: 1.82;
+  }
+  .article-prose :global(h2) {
+    margin: 28px 0 12px;
+    font-size: 1.32rem;
+    color: var(--lavender-mist);
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(124, 92, 255, 0.2);
+  }
+  .article-prose :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .article-prose :global(h3) {
+    margin: 20px 0 10px;
+    font-size: 1.1rem;
+    color: var(--crystal-white);
+  }
+  .article-prose :global(p) {
+    margin: 0 0 14px;
+  }
+  .article-prose :global(ul),
+  .article-prose :global(ol) {
+    margin: 0 0 16px;
+    padding-left: 22px;
+  }
+  .article-prose :global(li) {
+    margin-bottom: 8px;
+  }
+  .article-prose :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    font-size: 0.9rem;
+    border: 1px solid var(--glass-border);
+  }
+  .article-prose :global(th),
+  .article-prose :global(td) {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(124, 92, 255, 0.16);
+    text-align: left;
+  }
+  .article-prose :global(th) {
+    background: rgba(20, 26, 64, 0.75);
+    color: var(--lavender-mist);
+  }
+  .article-prose :global(code) {
+    background: rgba(124, 92, 255, 0.16);
+    color: var(--ice-cyan);
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 0.88em;
+  }
+  .article-sec {
+    padding: 22px;
+  }
+  .article-sec h2 {
+    margin: 0 0 12px;
+    font-size: 1.25rem;
+    color: var(--lavender-mist);
+  }
+  .faq-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .faq-box {
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(9, 13, 36, 0.65);
+    border: 1px solid rgba(124, 92, 255, 0.2);
+  }
+  .faq-box h3 {
+    margin: 0 0 6px;
+    font-size: 1rem;
+    color: var(--crystal-white);
+  }
+  .faq-box p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+  }
+  .article-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    position: sticky;
+    top: 86px;
+  }
+  .aside-card {
+    padding: 20px;
+  }
+  .aside-card h3 {
+    margin: 10px 0 8px;
+    font-size: 1.08rem;
+  }
+  .aside-card p {
+    margin: 0 0 14px;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+  .aside-links {
+    margin: 0;
+    padding-left: 16px;
+    font-size: 0.88rem;
+  }
+  .aside-links li {
+    margin-bottom: 10px;
+  }
+  @media (max-width: 960px) {
+    .article-layout {
+      grid-template-columns: 1fr;
+    }
+    .article-aside {
+      position: static;
+    }
+  }
+</style>

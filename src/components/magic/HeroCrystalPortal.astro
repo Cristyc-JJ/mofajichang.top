@@ -1,0 +1,280 @@
+---
+import { BRANDS } from '@/data/brands';
+---
+<div class="core-beacon" aria-label="魔法上网机场榜单 3D 核心装置与 12 家机场节点坐标">
+  <div class="beacon-ambient"></div>
+
+  <!-- 3D 持续运转核心装置 -->
+  <div class="beacon-stage">
+    <!-- 三层不同倾角的立体轨道与沿轨运动节点 -->
+    <div class="orbit-track orbit-track-a" aria-hidden="true">
+      <span class="track-node node-cyan"></span>
+      <span class="track-node node-violet"></span>
+    </div>
+    <div class="orbit-track orbit-track-b" aria-hidden="true">
+      <span class="track-node node-gold"></span>
+      <span class="track-node node-blue"></span>
+    </div>
+    <div class="orbit-track orbit-track-c" aria-hidden="true">
+      <span class="track-node node-lilac"></span>
+    </div>
+
+    <!-- 中心持续自转 3D 几何体与呼吸能量核 -->
+    <div class="beacon-float anim-float">
+      <div class="beacon-rotor">
+        <div class="beacon-ring-shell shell-x"></div>
+        <div class="beacon-ring-shell shell-y"></div>
+        <div class="beacon-prism face-f"><div class="p-top"></div><div class="p-bot"></div></div>
+        <div class="beacon-prism face-b"><div class="p-top"></div><div class="p-bot"></div></div>
+        <div class="beacon-prism face-l"><div class="p-top"></div><div class="p-bot"></div></div>
+        <div class="beacon-prism face-r"><div class="p-top"></div><div class="p-bot"></div></div>
+        <div class="beacon-energy-core anim-portal"></div>
+      </div>
+    </div>
+
+    <!-- 底部投影坐标环 -->
+    <div class="beacon-floor anim-portal" aria-hidden="true"></div>
+  </div>
+
+  <!-- 核心装置状态标牌 -->
+  <div class="beacon-badge magic-glass">
+    <span class="badge badge-gold">TOP 01–12</span>
+    <strong>魔法导航核心坐标</strong>
+  </div>
+
+  <!-- 12 家品牌直达星标 -->
+  <div class="beacon-nodes" aria-label="12 家收录机场节点入口">
+    {BRANDS.map((b) => (
+      <a
+        href={`/brands/${b.slug}/`}
+        class:list={['node-chip', { 'node-chip--primary': b.isPrimaryFeatured }]}
+        title={`TOP ${String(b.rank).padStart(2, '0')} ${b.name}`}
+      >
+        <span>{String(b.rank).padStart(2, '0')}</span>
+        <span>{b.name}</span>
+      </a>
+    ))}
+  </div>
+</div>
+
+<style>
+  .core-beacon {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px 12px;
+  }
+
+  .beacon-ambient {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124, 92, 255, 0.3), rgba(56, 189, 248, 0.14) 52%, transparent 72%);
+    filter: blur(36px);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .beacon-stage {
+    position: relative;
+    width: 340px;
+    height: 340px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+    transform-style: preserve-3d;
+    z-index: 1;
+  }
+
+  .beacon-float {
+    position: relative;
+    transform-style: preserve-3d;
+    z-index: 3;
+  }
+
+  .beacon-rotor {
+    position: relative;
+    width: 118px;
+    height: 204px;
+    transform-style: preserve-3d;
+    animation: coreSpin3d 14s linear infinite;
+  }
+
+  .beacon-ring-shell {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 164px;
+    height: 164px;
+    margin: -82px 0 0 -82px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(56, 189, 248, 0.45);
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.2);
+  }
+
+  .shell-x {
+    transform: rotateX(72deg);
+  }
+
+  .shell-y {
+    transform: rotateY(72deg);
+    border-color: rgba(157, 125, 255, 0.5);
+  }
+
+  .beacon-prism {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+  }
+
+  .p-top {
+    width: 0;
+    height: 0;
+    border-left: 59px solid transparent;
+    border-right: 59px solid transparent;
+    border-bottom: 112px solid rgba(124, 92, 255, 0.72);
+    filter: drop-shadow(0 0 14px rgba(124, 92, 255, 0.4));
+  }
+
+  .p-bot {
+    width: 0;
+    height: 0;
+    border-left: 59px solid transparent;
+    border-right: 59px solid transparent;
+    border-top: 92px solid rgba(26, 33, 84, 0.85);
+  }
+
+  .face-f { transform: translateZ(34px); }
+  .face-f .p-top { border-bottom-color: rgba(180, 167, 255, 0.78); }
+
+  .face-b { transform: rotateY(180deg) translateZ(34px); }
+  .face-b .p-top { border-bottom-color: rgba(56, 189, 248, 0.68); }
+
+  .face-l { transform: rotateY(-90deg) translateZ(34px); }
+  .face-l .p-top { border-bottom-color: rgba(157, 125, 255, 0.7); }
+
+  .face-r { transform: rotateY(90deg) translateZ(34px); }
+  .face-r .p-top { border-bottom-color: rgba(34, 211, 238, 0.72); }
+
+  .beacon-energy-core {
+    position: absolute;
+    top: 84px;
+    left: 41px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 0%, #38bdf8 48%, #7c5cff 100%);
+    box-shadow: 0 0 34px 10px rgba(56, 189, 248, 0.5);
+  }
+
+  .orbit-track {
+    position: absolute;
+    border-radius: 50%;
+    transform-style: preserve-3d;
+    pointer-events: none;
+  }
+
+  .orbit-track-a {
+    width: 316px;
+    height: 316px;
+    border: 1.6px solid rgba(56, 189, 248, 0.58);
+    animation: orbitTrackA 14s linear infinite;
+  }
+
+  .orbit-track-b {
+    width: 274px;
+    height: 274px;
+    border: 1.4px dashed rgba(180, 167, 255, 0.55);
+    animation: orbitTrackB 19s linear infinite;
+  }
+
+  .orbit-track-c {
+    width: 232px;
+    height: 232px;
+    border: 1.2px solid rgba(124, 92, 255, 0.48);
+    animation: orbitTrackC 22s linear infinite;
+  }
+
+  .track-node {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+  }
+
+  .node-cyan { top: -4.5px; left: 50%; transform: translateX(-50%); background: #22d3ee; box-shadow: 0 0 12px #22d3ee; }
+  .node-violet { bottom: -4.5px; left: 50%; transform: translateX(-50%); background: #9d7dff; box-shadow: 0 0 12px #9d7dff; }
+  .node-gold { top: 50%; right: -4.5px; transform: translateY(-50%); background: #fbbf24; box-shadow: 0 0 12px #fbbf24; }
+  .node-blue { top: 50%; left: -4.5px; transform: translateY(-50%); background: #60a5fa; box-shadow: 0 0 12px #60a5fa; }
+  .node-lilac { top: -4.5px; left: 50%; transform: translateX(-50%); background: #c084fc; box-shadow: 0 0 12px #c084fc; }
+
+  .beacon-floor {
+    position: absolute;
+    bottom: 24px;
+    width: 204px;
+    height: 40px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.3), rgba(124, 92, 255, 0.1) 60%, transparent 75%);
+    border: 1px solid rgba(56, 189, 248, 0.36);
+  }
+
+  .beacon-badge {
+    position: relative;
+    z-index: 2;
+    margin-top: -10px;
+    margin-bottom: 14px;
+    padding: 8px 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+  }
+
+  .beacon-nodes {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    max-width: 480px;
+  }
+
+  .node-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--lavender-mist);
+    background: rgba(13, 17, 44, 0.84);
+    border: 1px solid rgba(124, 92, 255, 0.32);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .node-chip:hover {
+    transform: translateY(-2px);
+    border-color: var(--ice-cyan);
+    color: #ffffff;
+  }
+
+  .node-chip--primary {
+    color: #fef3c7;
+    background: rgba(245, 158, 11, 0.2);
+    border-color: rgba(253, 230, 138, 0.6);
+  }
+
+  @media (max-width: 480px) {
+    .beacon-stage { width: 270px; height: 270px; }
+    .orbit-track-a { width: 250px; height: 250px; }
+    .orbit-track-b { width: 214px; height: 214px; }
+    .orbit-track-c { width: 178px; height: 178px; }
+  }
+</style>

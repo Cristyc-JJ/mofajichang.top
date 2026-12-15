@@ -1,0 +1,291 @@
+---
+import type { BrandInfo } from '@/data/brands';
+
+interface Props {
+  brand: BrandInfo;
+}
+
+const { brand } = Astro.props;
+const rankLabel = String(brand.rank).padStart(2, '0');
+---
+<article class:list={['rank-row magic-glass magic-glass-hover', { 'rank-row--top01': brand.isPrimaryFeatured }]}>
+  <div class="rank-row__num-col">
+    <div class:list={['rank-crystal-num', { 'rank-crystal-num--gold': brand.isPrimaryFeatured }]}>
+      <span class="rank-prefix">TOP</span>
+      <strong>{rankLabel}</strong>
+    </div>
+    {brand.isPrimaryFeatured ? (
+      <span class="badge badge-gold">唯一重点主推</span>
+    ) : (
+      <span class="badge badge-purple">正常收录</span>
+    )}
+  </div>
+
+  <div class="rank-row__main">
+    <div class="rank-row__head">
+      <div class="rank-row__brand">
+        <div class="rank-logo-box">
+          <img src={brand.logo} alt={`${brand.name} ${brand.englishName} Logo`} width="52" height="52" loading="lazy" />
+        </div>
+        <div>
+          <h3 class="rank-brand-title">
+            <a href={`/brands/${brand.slug}/`}>{brand.name}</a>
+            <span class="rank-en">{brand.englishName}</span>
+          </h3>
+          <p class="rank-pos">{brand.positioning}</p>
+        </div>
+      </div>
+
+      <div class="rank-status-group">
+        <span class="badge badge-cyan">{brand.verificationStatus} · {brand.verificationDate}</span>
+        {brand.couponCode && (
+          <span class="badge badge-muted">优惠码：{brand.couponCode}</span>
+        )}
+      </div>
+    </div>
+
+    <p class="rank-summary">{brand.summary}</p>
+
+    <div class="rank-meta-grid">
+      <div class="rank-meta-item">
+        <span>套餐价格</span>
+        <strong>{brand.pricingSummary.monthly}</strong>
+      </div>
+      <div class="rank-meta-item">
+        <span>流量规格</span>
+        <strong>{brand.trafficQuota}</strong>
+      </div>
+      <div class="rank-meta-item">
+        <span>线路架构</span>
+        <strong>{brand.lineType}</strong>
+      </div>
+      <div class="rank-meta-item">
+        <span>流量倍率</span>
+        <strong>{brand.multiplierRule}</strong>
+      </div>
+    </div>
+
+    <p class="rank-condition">
+      <strong>适用条件与提示：</strong>{brand.refundPolicy}
+    </p>
+  </div>
+
+  <div class="rank-row__actions">
+    <a href={brand.registerUrl} target="_blank" rel="noopener noreferrer nofollow" class:list={['btn-magic', brand.isPrimaryFeatured ? 'btn-magic-gold' : 'btn-magic-primary']}>
+      前往官方注册 ↗
+    </a>
+    <a href={`/brands/${brand.slug}/`} class="btn-magic btn-magic-outline">
+      查看品牌档案
+    </a>
+  </div>
+</article>
+
+<style>
+  .rank-row {
+    display: grid;
+    grid-template-columns: 120px 1fr 190px;
+    gap: 22px;
+    padding: 22px;
+    align-items: center;
+  }
+
+  .rank-row--top01 {
+    border-color: rgba(252, 211, 77, 0.45);
+    background: linear-gradient(135deg, rgba(35, 18, 77, 0.85), rgba(17, 9, 40, 0.9));
+  }
+
+  .rank-row__num-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .rank-crystal-num {
+    width: 82px;
+    height: 82px;
+    border-radius: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, rgba(124, 58, 237, 0.35), rgba(30, 16, 60, 0.9));
+    border: 1px solid rgba(192, 132, 252, 0.48);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 12px 28px rgba(7, 3, 18, 0.6);
+  }
+
+  .rank-crystal-num--gold {
+    background: linear-gradient(145deg, rgba(245, 158, 11, 0.32), rgba(76, 29, 149, 0.85));
+    border-color: rgba(252, 211, 77, 0.68);
+  }
+
+  .rank-prefix {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--lavender-mist);
+  }
+
+  .rank-crystal-num strong {
+    font-size: 1.85rem;
+    line-height: 1.1;
+    font-weight: 900;
+    color: #ffffff;
+  }
+
+  .rank-row__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .rank-row__brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .rank-logo-box {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    padding: 6px;
+    background: rgba(14, 7, 34, 0.85);
+    border: 1px solid rgba(168, 85, 247, 0.32);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .rank-logo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .rank-brand-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+
+  .rank-brand-title a {
+    color: var(--crystal-white);
+  }
+
+  .rank-brand-title a:hover {
+    color: var(--stardust-blue);
+  }
+
+  .rank-en {
+    font-size: 0.82em;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-left: 6px;
+  }
+
+  .rank-pos {
+    margin: 2px 0 0;
+    font-size: 0.86rem;
+    color: var(--stardust-blue);
+  }
+
+  .rank-status-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .rank-summary {
+    margin: 0 0 14px;
+    font-size: 0.93rem;
+    color: var(--text-secondary);
+  }
+
+  .rank-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .rank-meta-item {
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: rgba(11, 6, 26, 0.65);
+    border: 1px solid rgba(168, 85, 247, 0.18);
+  }
+
+  .rank-meta-item span {
+    display: block;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+  }
+
+  .rank-meta-item strong {
+    font-size: 0.86rem;
+    color: var(--text-primary);
+  }
+
+  .rank-condition {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+
+  .rank-condition strong {
+    color: var(--lavender-mist);
+  }
+
+  .rank-row__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .rank-row__actions .btn-magic {
+    width: 100%;
+    padding-inline: 14px;
+  }
+
+  @media (max-width: 1024px) {
+    .rank-row {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .rank-row__num-col {
+      flex-direction: row;
+      justify-content: flex-start;
+    }
+    .rank-crystal-num {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+    }
+    .rank-crystal-num strong {
+      font-size: 1.4rem;
+    }
+    .rank-meta-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .rank-row__actions {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+    .rank-row__actions .btn-magic {
+      flex: 1 1 180px;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .rank-meta-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
