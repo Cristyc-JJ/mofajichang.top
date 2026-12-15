@@ -1,4 +1,12 @@
-User-agent: *
+User-agent: Bingbot
 Allow: /
 
+User-agent: Googlebot
+Allow: /
+
+User-agent: *
+Allow: /
+Disallow: /404/
+
+Sitemap: https://mofajichang.top/sitemap.xml
 Sitemap: https://mofajichang.top/sitemap-index.xml
